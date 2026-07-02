@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงทะเบียน & พอร์ตโฟลิโอ | DHouse</title>
+    <link rel="stylesheet" href="bk.css">
+</head>
+<body class="portfolio-page-body">
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-circle"><img src="img/dnd.png" alt="Logo"></div>
+            <span class="web-name">DHouse</span>
+        </div>
+
+        <div class="nav-right">
+            <a href="index.html" class="nav-item">H</a>
+            <a href="portfolio.html" class="nav-item">P</a>
+            <a href="index.html#N" class="nav-item">ม.</a>
+            <a href="contact.html" class="nav-item">ต.</a>
+        </div>
+    </nav>
+
+    <main class="portfolio-page">
+        <section class="portfolio-header">
+            <p class="contact-eyebrow">ลงทะเบียน & พอร์ตโฟลิโอ</p>
+            <h1>สร้างโปรไฟล์ของคุณให้พร้อมเริ่มต้นในโลกการศึกษา</h1>
+            <p>กรอกข้อมูลพื้นฐานและสร้างพอร์ตโฟลิโอของคุณในหน้าเดียว เพื่อแสดงตัวตนได้ทันที</p>
+        </section>
+
+        <section class="portfolio-card">
+            <form class="portfolio-form" id="portfolioForm">
+                <div class="section-title">ข้อมูลการลงทะเบียน</div>
+                <div class="form-grid">
+                    <label class="field">
+                        <span>ชื่อ-นามสกุล</span>
+                        <input id="nameInput" type="text" placeholder="เช่น นางสาวพิมพ์นารา">
+                    </label>
+
+                    <label class="field">
+                        <span>อีเมล</span>
+                        <input id="emailInput" type="email" placeholder="example@email.com">
+                    </label>
+
+                    <label class="field">
+                        <span>รหัสผ่าน</span>
+                        <input id="passwordInput" type="password" placeholder="ตั้งรหัสผ่าน">
+                    </label>
+
+                    <label class="field">
+                        <span>เบอร์โทรศัพท์</span>
+                        <input id="phoneInput" type="tel" placeholder="081-234-5678">
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>สายการเรียนที่สนใจ</span>
+                    <input id="interestInput" type="text" placeholder="เช่น วิศวกรรมคอมพิวเตอร์, การตลาด">
+                </label>
+
+                <label class="field">
+                    <span>อัปโหลดรูปภาพ</span>
+                    <input id="photoInput" type="file" accept="image/*">
+                </label>
+
+                <label class="field">
+                    <span>เขียนคำแนะนำตัวเอง</span>
+                    <textarea id="bioInput" rows="6" placeholder="อธิบายความสนใจ ความสามารถ หรือสิ่งที่คุณอยากแสดงให้คนอื่นรู้"></textarea>
+                </label>
+
+                <button type="button" id="previewButton">สร้างโปรไฟล์</button>
+            </form>
+
+            <div class="portfolio-preview">
+                <div class="preview-image" id="previewImage">📷</div>
+                <h2 id="previewName">ชื่อของคุณ</h2>
+                <p class="preview-meta" id="previewEmail">อีเมลจะปรากฏที่นี่</p>
+                <p class="preview-meta" id="previewInterest">สายที่สนใจจะปรากฏที่นี่</p>
+                <p id="previewBio">คำแนะนำของคุณจะปรากฏที่นี่</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const nameInput = document.getElementById('nameInput');
+        const emailInput = document.getElementById('emailInput');
+        const interestInput = document.getElementById('interestInput');
+        const bioInput = document.getElementById('bioInput');
+        const photoInput = document.getElementById('photoInput');
+        const previewButton = document.getElementById('previewButton');
+        const previewName = document.getElementById('previewName');
+        const previewEmail = document.getElementById('previewEmail');
+        const previewInterest = document.getElementById('previewInterest');
+        const previewBio = document.getElementById('previewBio');
+        const previewImage = document.getElementById('previewImage');
+
+        previewButton.addEventListener('click', () => {
+            previewName.textContent = nameInput.value.trim() || 'ชื่อของคุณ';
+            previewEmail.textContent = emailInput.value.trim() || 'อีเมลจะปรากฏที่นี่';
+            previewInterest.textContent = interestInput.value.trim() || 'สายที่สนใจจะปรากฏที่นี่';
+            previewBio.textContent = bioInput.value.trim() || 'คำแนะนำของคุณจะปรากฏที่นี่';
+        });
+
+        photoInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImage.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = 'Portfolio preview';
+                previewImage.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
