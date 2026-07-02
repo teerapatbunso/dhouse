@@ -119,7 +119,7 @@ body {
     max-width: 1000px;
     margin: 38px auto;
     padding: 0 20px;
-    gap: 18px;
+    gap: 14px;
 }
 
 @media (max-width: 768px) {
@@ -128,6 +128,12 @@ body {
         border-radius: 0 0 18px 18px;
         flex-wrap: wrap;
         gap: 10px;
+    }
+
+    .slide-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
     }
 
     .nav-left {
@@ -431,26 +437,33 @@ body {
 }
 
 .slide-btn {
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    border: 2px solid #8b5cf6;
-    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.26);
-    transition: all 0.2s ease;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    flex-shrink: 0;
 }
 
 .slide-btn:hover {
-    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    background: rgba(255, 255, 255, 0.28);
     color: #ffffff;
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+}
+
+.slide-btn:active {
+    transform: scale(0.96);
 }
 
 .banner-dots {
