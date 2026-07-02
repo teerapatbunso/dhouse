@@ -1,0 +1,17 @@
+<svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Banner 3</title>
+  <desc id="desc">Modern purple banner with a soft white accent pattern.</desc>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="900" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A855F7"/>
+      <stop offset="0.35" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#E9D5FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="280" rx="28" fill="url(#g1)"/>
+  <circle cx="170" cy="86" r="110" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="730" cy="170" r="120" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M110 170C240 60 370 60 500 140C620 210 730 216 820 160" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="26" stroke-linecap="round"/>
+  <rect x="160" y="140" width="240" height="56" rx="28" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="430" y="90" width="150" height="150" rx="34" fill="#FFFFFF" fill-opacity="0.10"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Banner 2</title>
+  <desc id="desc">Academic-themed purple gradient banner with abstract shapes.</desc>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="900" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6D28D9"/>
+      <stop offset="0.45" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="280" rx="28" fill="url(#g1)"/>
+  <circle cx="240" cy="90" r="120" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="650" cy="220" r="160" fill="#FFFFFF" fill-opacity="0.14"/>
+  <path d="M120 205C210 120 300 100 380 140C450 176 520 170 600 126C690 78 770 94 830 144" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="26" stroke-linecap="round"/>
+  <path d="M300 210H590" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="28" stroke-linecap="round"/>
+  <path d="M320 115H510" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="20" stroke-linecap="round"/>
+</svg>

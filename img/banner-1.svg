@@ -1,0 +1,21 @@
+<svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Banner 1</title>
+  <desc id="desc">Purple abstract background with white shapes for a university showcase.</desc>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="900" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="0.5" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#D8B4FE"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="250" y1="0" x2="650" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="280" rx="28" fill="url(#g1)"/>
+  <circle cx="730" cy="80" r="120" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="180" cy="220" r="160" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M120 230C190 160 250 150 300 170C360 194 410 170 480 120C560 64 650 82 760 180" stroke="url(#g2)" stroke-width="26" stroke-linecap="round"/>
+  <rect x="110" y="160" width="180" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.14"/>
+  <rect x="320" y="82" width="120" height="120" rx="28" fill="#FFFFFF" fill-opacity="0.16"/>
+</svg>
