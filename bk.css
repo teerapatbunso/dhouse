@@ -122,6 +122,111 @@ body {
     gap: 18px;
 }
 
+@media (max-width: 768px) {
+    .navbar {
+        padding: 14px 18px;
+        border-radius: 0 0 18px 18px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nav-left {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .web-name {
+        font-size: 20px;
+    }
+
+    .banner-container {
+        flex-direction: column;
+        padding: 0 14px;
+        margin: 24px auto;
+    }
+
+    .banner-box {
+        width: 100%;
+    }
+
+    .banner-content h2 {
+        font-size: 22px;
+    }
+
+    .banner-content p {
+        font-size: 14px;
+    }
+
+    .recommend-header {
+        padding: 0 14px;
+    }
+
+    .recommend-grid {
+        grid-template-columns: 1fr;
+        padding: 0 14px 20px;
+    }
+
+    .detail-page {
+        padding: 24px 14px;
+    }
+
+    .detail-card {
+        padding: 24px 18px;
+    }
+
+    .detail-card h1 {
+        font-size: 26px;
+    }
+
+    .detail-description {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 12px 14px;
+    }
+
+    .logo-circle {
+        width: 44px;
+        height: 44px;
+    }
+
+    .web-name {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    .nav-item {
+        min-width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .banner-content h2 {
+        font-size: 18px;
+    }
+
+    .banner-content p {
+        font-size: 13px;
+    }
+
+    .detail-card h1 {
+        font-size: 22px;
+    }
+
+    .detail-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
 .detail-page {
     padding: 40px 20px;
 }
