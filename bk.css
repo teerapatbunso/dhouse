@@ -546,23 +546,23 @@ body {
 }
 
 .recommend-header h2 {
-    margin: 0 0 18px;
-    font-size: 26px;
+    margin: 0 0 14px;
+    font-size: 24px;
     color: #ffffff;
 }
 
 .recommend-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 12px;
 }
 
 .recommend-card {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(237, 233, 254, 0.12));
     border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.16);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(76, 29, 149, 0.14);
     backdrop-filter: blur(12px);
     text-decoration: none;
     display: block;
@@ -570,10 +570,10 @@ body {
 }
 
 .university-logo {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .recommend-card:hover {
@@ -583,20 +583,20 @@ body {
 
 .card-detail {
     display: block;
-    margin-top: 12px;
-    font-size: 13px;
-    line-height: 1.45;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
     color: #f5f3ff;
 }
 
 .card-link {
     display: inline-flex;
-    margin-top: 14px;
-    padding: 8px 12px;
-    border-radius: 12px;
+    margin-top: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
     background: #ffffff;
     color: #6d28d9;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
 }
 
@@ -604,23 +604,70 @@ body {
     display: inline-block;
     background: #ffffff;
     color: #6d28d9;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 999px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .recommend-card h3 {
     margin: 0;
-    font-size: 17px;
+    font-size: 15px;
     color: #ffffff;
 }
 
 .recommend-card p {
-    margin: 10px 0 0;
-    font-size: 13px;
+    margin: 8px 0 0;
+    font-size: 12px;
     color: #f5f3ff;
-    line-height: 1.4;
+    line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+    .recommend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .recommend-section {
+        padding: 0 12px;
+        margin: 20px auto 28px;
+    }
+
+    .recommend-header h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .recommend-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .recommend-card {
+        padding: 12px;
+    }
+
+    .university-logo {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 8px;
+    }
+
+    .recommend-card h3 {
+        font-size: 14px;
+    }
+
+    .card-detail {
+        font-size: 11px;
+    }
+
+    .card-link {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
 }
 
