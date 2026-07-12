@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อัปโหลดผลงาน - DHouse Port</title>
+    <link rel="stylesheet" href="bk.css">
+</head>
+<body class="upload-page-body">
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="profile-pill">
+                <div class="profile-avatar">👤</div>
+                <span class="profile-label">DHouse</span>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="index.html" class="nav-item">H</a>
+            <a href="portfolio.html" class="nav-item">P</a>
+            <a href="index.html#N" class="nav-item">ม.</a>
+            <a href="contact.html" class="nav-item">ต.</a>
+        </div>
+    </nav>
+
+    <main class="upload-page">
+        <section class="upload-card">
+            <div class="upload-header">
+                <p class="contact-eyebrow">อัปโหลดผลงาน</p>
+                <h1>เพิ่มผลงานพอร์ตโฟลิโอใหม่</h1>
+                <p>กรอกข้อมูลผลงานด้านล่างเพื่อเก็บลงระบบและแสดงในหน้าแกลเลอรีผลงานของคุณ</p>
+            </div>
+
+            <div class="upload-form">
+                <label class="field">
+                    ชื่อผลงาน / ชื่อโปรเจกต์
+                    <input type="text" id="port-title" placeholder="เช่น เว็บไซต์ร้านค้าออนไลน์, แอปเครื่องคิดเลข">
+                </label>
+
+                <label class="field">
+                    รายละเอียด / คำแนะนำผลงาน
+                    <textarea id="port-desc" placeholder="อธิบายเกี่ยวกับผลงานชิ้นนี้ หรือคำแนะนำการใช้งาน..."></textarea>
+                </label>
+
+                <label class="field">
+                    รูปภาพผลงาน
+                    <input type="file" id="port-image" accept="image/*">
+                </label>
+
+                <button id="submitUpload" type="button">บันทึกและอัปโหลดผลงาน</button>
+
+                <div class="upload-links">
+                    <a href="portfolio.html">◀ กลับหน้าผลงานที่เก็บไว้</a>
+                    <a href="index.html">ดูหน้าเว็บไซต์หลัก ▶</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
+            authDomain: "dhous-aea4d.firebaseapp.com",
+            projectId: "dhous-aea4d",
+            storageBucket: "dhous-aea4d.firebasestorage.app",
+            messagingSenderId: "440092197334",
+            appId: "1:440092197334:web:22609ff3d2210692cc2477",
+            measurementId: "G-ZT0MRHKTBP"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        async function uploadPort() {
+            const title = document.getElementById('port-title').value.trim();
+            const desc = document.getElementById('port-desc').value.trim();
+            const imageFile = document.getElementById('port-image').files[0];
+
+            if (!title || !desc || !imageFile) {
+                alert('กรุณากรอกข้อมูลและเลือกรูปภาพให้ครบถ้วน');
+                return;
+            }
+
+            try {
+                alert('กำลังอัปโหลดรูปภาพ กรุณารอสักครู่...');
+
+                const storageRef = ref(storage, 'portfolios/' + Date.now() + '_' + imageFile.name);
+                const snapshot = await uploadBytes(storageRef, imageFile);
+                const downloadURL = await getDownloadURL(snapshot.ref);
+
+                await addDoc(collection(db, 'portfolios'), {
+                    title,
+                    description: desc,
+                    imageUrl: downloadURL,
+                    createdAt: new Date()
+                });
+
+                alert('อัปโหลดผลงานสำเร็จแล้ว');
+                document.getElementById('port-title').value = '';
+                document.getElementById('port-desc').value = '';
+                document.getElementById('port-image').value = '';
+            } catch (error) {
+                alert('เกิดข้อผิดพลาดในการอัปโหลด: ' + error.message);
+                console.error(error);
+            }
+        }
+
+        document.getElementById('submitUpload').addEventListener('click', uploadPort);
+    </script>
+</body>
+</html>

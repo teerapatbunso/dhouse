@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - DHouse Port</title>
+    <link rel="stylesheet" href="bk.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top right, #e9d5ff 0%, #d8b4fe 18%, #c084fc 38%, #9333ea 60%, #7e22ce 78%, #5b21b6 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        }
+
+        .page-shell {
+            min-height: calc(100vh - 96px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px 42px;
+        }
+
+        .profile-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px 8px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.36);
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+            box-shadow: 0 8px 22px rgba(76, 29, 149, 0.22);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ede9fe, #8b5cf6, #6d28d9);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.36);
+        }
+
+        .profile-label {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .login-card {
+            width: min(100%, 420px);
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+            border: 1px solid rgba(255,255,255,0.30);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 20px 60px rgba(86, 33, 160, 0.35);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            overflow: hidden;
+        }
+
+        .login-card::before,
+        .login-card::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(8px);
+        }
+
+        .login-card::before {
+            width: 170px;
+            height: 170px;
+            top: -50px;
+            right: -40px;
+            background: rgba(255,255,255,0.20);
+        }
+
+        .login-card::after {
+            width: 140px;
+            height: 140px;
+            bottom: -50px;
+            left: -30px;
+            background: rgba(196, 181, 253, 0.34);
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .brand-row .logo-circle {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 auto;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.82);
+            margin: 0;
+        }
+
+        .auth-header {
+            margin-bottom: 20px;
+        }
+
+        .auth-header h2 {
+            margin: 0 0 6px;
+            font-size: 30px;
+            color: #ffffff;
+        }
+
+        .auth-header p {
+            margin: 0;
+            color: rgba(255,255,255,0.86);
+            font-size: 14px;
+        }
+
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        .field-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.93);
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.45);
+            background: rgba(255,255,255,0.16);
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.18);
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.72);
+        }
+
+        input:focus {
+            border-color: #f5d0fe;
+            box-shadow: 0 0 0 4px rgba(243, 232, 255, 0.24);
+            background: rgba(255,255,255,0.20);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #a855f7, #8b5cf6);
+            box-shadow: 0 10px 28px rgba(124,58,237,0.38);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 14px 34px rgba(124,58,237,0.46);
+        }
+
+        .toggle-link {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fdf4ff;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .toggle-link:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 14px;
+                border-radius: 0 0 18px 18px;
+            }
+
+            .web-name {
+                font-size: 18px;
+            }
+
+            .nav-item {
+                min-width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                font-size: 14px;
+            }
+
+            .login-card {
+                padding: 22px;
+            }
+
+            .auth-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="profile-pill">
+                <div class="profile-avatar">👤</div>
+                <span class="profile-label">โปรไฟล์ผู้ใช้</span>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="index.html" class="nav-item">H</a>
+            <a href="portfolio.html" class="nav-item">P</a>
+            <a href="#N" class="nav-item">ม.</a>
+            <a href="contact.html" class="nav-item">ต.</a>
+            <a href="login.html" class="nav-item">ล็อกอิน</a>
+        </div>
+    </nav>
+
+    <main class="page-shell">
+        <div class="login-card">
+            <div class="brand-row">
+                <div class="logo-circle"><img src="img/dnd.png" alt="Logo"></div>
+                <div class="brand-text">
+                    <div class="brand-title">DHouse Port</div>
+                    <p class="brand-subtitle">เริ่มต้นเส้นทางเรียนต่อที่เหมาะกับคุณ</p>
+                </div>
+            </div>
+
+            <div class="auth-header">
+                <h2 id="form-title">เข้าสู่ระบบ</h2>
+                <p>เข้าถึงพอร์ตฟอริโอและคัดเลือกมหาวิทยาลัยที่ใช่สำหรับคุณ</p>
+            </div>
+
+            <div class="field-group">
+                <label for="email">อีเมล</label>
+                <input type="email" id="email" placeholder="อีเมลของคุณ">
+            </div>
+
+            <div class="field-group">
+                <label for="password">รหัสผ่าน</label>
+                <input type="password" id="password" placeholder="รหัสผ่าน">
+            </div>
+
+            <button id="btn-action" onclick="handleAuth()">เข้าสู่ระบบ</button>
+            <div class="toggle-link" id="toggle-auth" onclick="toggleMode()">ยังไม่มีบัญชี? สมัครสมาชิกที่นี่</div>
+        </div>
+    </main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
+    authDomain: "dhous-aea4d.firebaseapp.com",
+    projectId: "dhous-aea4d",
+    storageBucket: "dhous-aea4d.firebasestorage.app",
+    messagingSenderId: "440092197334",
+    appId: "1:440092197334:web:22609ff3d2210692cc2477",
+    measurementId: "G-ZT0MRHKTBP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  let isLoginMode = true;
+
+  window.toggleMode = function() {
+      isLoginMode = !isLoginMode;
+      document.getElementById('form-title').innerText = isLoginMode ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+      document.getElementById('btn-action').innerText = isLoginMode ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+      document.getElementById('toggle-auth').innerText = isLoginMode ? 'ยังไม่มีบัญชี? สมัครสมาชิกที่นี่' : 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบที่นี่';
+  }
+
+  window.handleAuth = function() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email || !password) {
+          alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+          return;
+      }
+
+      if (isLoginMode) {
+          signInWithEmailAndPassword(auth, email, password)
+              .then(() => {
+                  alert('เข้าสู่ระบบสำเร็จ!');
+                  window.location.href = 'index.html';
+              })
+              .catch((error) => {
+                  alert('เกิดข้อผิดพลาด: ' + error.message);
+              });
+      } else {
+          createUserWithEmailAndPassword(auth, email, password)
+              .then(() => {
+                  alert('สมัครสมาชิกสำเร็จ ระบบจะล็อกอินให้ทันที!');
+                  window.location.href = 'index.html';
+              })
+              .catch((error) => {
+                  alert('สมัครไม่สำเร็จ: ' + error.message);
+              });
+      }
+  }
+</script>
+
+</body>
+</html>
