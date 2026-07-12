@@ -303,6 +303,40 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const toastContainer = document.createElement('div');
+  toastContainer.className = 'toast-container';
+  document.body.appendChild(toastContainer);
+
+  function showToast(message, type = 'warning') {
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+
+      const icon = document.createElement('div');
+      icon.className = 'toast-icon';
+      icon.textContent = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+
+      const content = document.createElement('div');
+      content.className = 'toast-content';
+
+      const title = document.createElement('strong');
+      title.textContent = type === 'success' ? 'สำเร็จ' : type === 'error' ? 'เกิดข้อผิดพลาด' : 'แจ้งเตือน';
+
+      const text = document.createElement('span');
+      text.textContent = message;
+
+      content.appendChild(title);
+      content.appendChild(text);
+      toast.appendChild(icon);
+      toast.appendChild(content);
+      toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.add('show'));
+
+      setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 280);
+      }, 3200);
+  }
 
   let isLoginMode = true;
 
@@ -318,27 +352,31 @@
       const password = document.getElementById('password').value;
 
       if (!email || !password) {
-          alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+          showToast('กรุณากรอกข้อมูลให้ครบถ้วน', 'warning');
           return;
       }
 
       if (isLoginMode) {
           signInWithEmailAndPassword(auth, email, password)
               .then(() => {
-                  alert('เข้าสู่ระบบสำเร็จ!');
-                  window.location.href = 'index.html';
+                  showToast('เข้าสู่ระบบสำเร็จ! กำลังนำทางไปยังหน้าเว็บหลัก', 'success');
+                  setTimeout(() => {
+                      window.location.href = 'index.html';
+                  }, 1100);
               })
               .catch((error) => {
-                  alert('เกิดข้อผิดพลาด: ' + error.message);
+                  showToast(error.message, 'error');
               });
       } else {
           createUserWithEmailAndPassword(auth, email, password)
               .then(() => {
-                  alert('สมัครสมาชิกสำเร็จ ระบบจะล็อกอินให้ทันที!');
-                  window.location.href = 'index.html';
+                  showToast('สมัครสมาชิกสำเร็จ! ระบบจะเข้าสู่ระบบให้ทันที', 'success');
+                  setTimeout(() => {
+                      window.location.href = 'index.html';
+                  }, 1100);
               })
               .catch((error) => {
-                  alert('สมัครไม่สำเร็จ: ' + error.message);
+                  showToast(error.message, 'error');
               });
       }
   }
