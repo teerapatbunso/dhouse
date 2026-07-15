@@ -6,29 +6,30 @@
     <title>โปรไฟล์ผู้ใช้ - DHouse Port</title>
     <link rel="stylesheet" href="bk.css">
     <style>
-        /* สไตล์เพิ่มเติมสำหรับหน้าโปรไฟล์ (ปรับให้เข้ากับ bk.css ได้ครับ) */
         .profile-page { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 20px; }
-        .profile-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; width: 100%; max-width: 400px; }
-        .profile-img-large { font-size: 64px; margin-bottom: 15px; }
-        .user-email { font-size: 18px; color: #333; font-weight: bold; margin-bottom: 25px; word-break: break-all; }
-        .btn-logout { width: 100%; padding: 12px; background-color: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.2s; }
-        .btn-logout:hover { background-color: #bd2130; }
-        .btn-go-upload { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-bottom: 10px; text-decoration: none; display: inline-block; box-sizing: border-box; }
-        .btn-go-upload:hover { background-color: #0056b3; }
+        .profile-card { background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(91, 33, 182, 0.1); text-align: center; width: 100%; max-width: 400px; border: 1px solid rgba(255,255,255,0.2); }
+        .profile-img-large { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #6d28d9, #c084fc); color: white; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; margin: 0 auto 20px auto; box-shadow: 0 8px 20px rgba(109, 40, 217, 0.2); }
+        .user-name-display { font-size: 24px; color: #6d28d9; font-weight: 700; margin-bottom: 5px; }
+        .user-email { font-size: 15px; color: #666666; font-weight: normal; margin-bottom: 30px; word-break: break-all; }
+        .btn-logout { width: 100%; padding: 14px; background-color: #dc3545; color: white; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: bold; transition: all 0.2s; box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2); }
+        .btn-logout:hover { background-color: #bd2130; transform: translateY(-1px); }
+        .profile-actions { margin-top: 24px; display: flex; justify-content: space-around; border-top: 1px solid #eee; padding-top: 20px; }
+        .profile-actions a { color: #6d28d9; text-decoration: none; font-weight: 600; font-size: 14px; transition: color 0.2s; }
+        .profile-actions a:hover { color: #4c1d95; text-decoration: underline; }
     </style>
 </head>
-<body class="upload-page-body">
-
+<body class="portfolio-page-body">
     <nav class="navbar">
         <div class="nav-left">
             <div class="profile-pill">
-                <div class="profile-avatar"><a href="Profile.html">👤</a></div>
-                <span class="profile-label" id="nav-username">DHouse</span>
+                <div class="profile-avatar">👤</div>
+                <span class="profile-label" id="nav-username">กำลังโหลด...</span>
             </div>
         </div>
+
         <div class="nav-right">
             <a href="index.html" class="nav-item">H</a>
-            <a href="portfolio.html" class="nav-item active">P</a>
+            <a href="portfolio.html" class="nav-item">P</a>
             <a href="index.html#N" class="nav-item">ม.</a>
             <a href="contact.html" class="nav-item">ต.</a>
         </div>
@@ -36,59 +37,64 @@
 
     <main class="profile-page">
         <section class="profile-card">
-            <div class="profile-img-large">👤</div>
-            <h1>โปรไฟล์ผู้ใช้งาน</h1>
-            <p class="user-email" id="user-email-display">กำลังโหลดข้อมูลผู้ใช้...</p>
+            <div class="profile-img-large" id="profile-avatar-big">👤</div>
+            <div class="user-name-display" id="user-name-display">กำลังโหลดชื่อ...</div>
+            <div class="user-email" id="user-email-display">กำลังโหลดอีเมล...</div>
             
-            <a href="upload.html" class="btn-go-upload">➕ ไปหน้าอัปโหลดผลงาน</a>
-            <button class="btn-logout" onclick="logout()">🚪 ออกจากระบบ</button>
+            <button class="btn-logout" onclick="handleLogout()">ออกจากระบบ</button>
+
+            <div class="profile-actions">
+                <a href="upload.html">➕ อัปโหลดแชร์พอร์ต</a>
+                <a href="portfolio.html">📂 ดูคลังพอร์ตทั้งหมด</a>
+            </div>
         </section>
     </main>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-    // Firebase Config ของคุณ
-    const firebaseConfig = {
-        apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
-        authDomain: "dhous-aea4d.firebaseapp.com",
-        projectId: "dhous-aea4d",
-        storageBucket: "dhous-aea4d.firebasestorage.app",
-        messagingSenderId: "440092197334",
-        appId: "1:440092197334:web:22609ff3d2210692cc2477",
-        measurementId: "G-ZT0MRHKTBP"
-    };
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
+            authDomain: "dhous-aea4d.firebaseapp.com",
+            projectId: "dhous-aea4d",
+            storageBucket: "dhous-aea4d.firebasestorage.app",
+            messagingSenderId: "440092197334",
+            appId: "1:440092197334:web:22609ff3d2210692cc2477"
+        };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
 
-    // 🔒 ระบบเช็คสถานะการล็อกอิน (ถ้าไม่ได้ล็อกอิน จะดีดกลับหน้า login.html ทันที)
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            // ถ้ามีผู้ใช้ล็อกอินอยู่ เอาอีเมลมาโชว์
-            document.getElementById('user-email-display').innerText = user.email;
-            // แถม: เปลี่ยนชื่อตรง Navbar ด้านบนด้วย
-            const shortName = user.email.split('@')[0];
-            document.getElementById('nav-username').innerText = shortName;
-        } else {
-            // ถ้าแอบเข้ามาโดยไม่ได้ล็อกอิน หรือเพิ่งกดล็อกเอาท์ ให้เด้งไปหน้าล็อกอิน
-            window.location.href = 'login.html';
-        }
-    });
-
-    // 🚪 ฟังก์ชันสำหรับการออกจากระบบ
-    window.logout = function() {
-        if (confirm('คุณต้องการออกจากระบบใช่หรือไม่?')) {
-            signOut(auth).then(() => {
-                alert('ออกจากระบบสำเร็จแล้ว');
+        // 🔒 ตรวจสอบความปลอดภัย: เช็คสถานะการเข้าสู่ระบบ
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // ดึงชื่อผู้ใช้ (ถ้าไม่มีให้ใช้ข้อความหน้าอีเมล)
+                const displayName = user.displayName || user.email.split('@')[0];
+                
+                // นำข้อมูลไปแปะลงหน้าจอตามจุดต่างๆ
+                document.getElementById('nav-username').innerText = displayName;
+                document.getElementById('user-name-display').innerText = displayName;
+                document.getElementById('user-email-display').innerText = user.email;
+                
+                // ทำสัญลักษณ์อักษรตัวแรกของชื่อเล่นบนวงกลมโปรไฟล์
+                if (displayName) {
+                    document.getElementById('profile-avatar-big').innerText = displayName.charAt(0).toUpperCase();
+                }
+            } else {
+                // หากไม่มีสิทธิ์ ล็อกเอาท์อยู่ ให้ดีดไปหน้า login.html ทันที
                 window.location.href = 'login.html';
-            }).catch((error) => {
-                alert('เกิดข้อผิดพลาด: ' + error.message);
+            }
+        });
+
+        // ฟังก์ชันกดออกจากระบบ
+        window.handleLogout = function() {
+            signOut(auth).then(() => {
+                window.location.href = 'login.html';
+            }).catch((err) => {
+                console.error("Logout Error:", err);
             });
         }
-    }
-</script>
-
+    </script>
 </body>
 </html>

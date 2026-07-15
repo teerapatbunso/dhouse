@@ -11,7 +11,7 @@
         <div class="nav-left">
             <div class="profile-pill">
                 <div class="profile-avatar">👤</div>
-                <span class="profile-label">DHouse</span>
+                <span class="profile-label" id="nav-username">กำลังโหลด...</span>
             </div>
         </div>
         <div class="nav-right">
@@ -59,6 +59,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
@@ -72,7 +73,20 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const auth = getAuth(app);
         
+        // 🔒 ระบบล็อกความปลอดภัย: ถ้าแอบเข้ามาโดยไม่ล็อกอิน จะดีดกลับหน้าล็อกอินทันที
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                alert('กรุณาเข้าสู่ระบบก่อนเข้ามายังหน้าอัปโหลดผลงานนะครับ');
+                window.location.href = 'login.html';
+            } else {
+                // ดึงชื่อมาแสดงที่มุมซ้ายบน Navbar
+                const displayName = user.displayName || user.email.split('@')[0];
+                document.getElementById('nav-username').textContent = displayName;
+            }
+        });
+
         const toastContainer = document.createElement('div');
         toastContainer.className = 'toast-container';
         document.body.appendChild(toastContainer);
@@ -101,7 +115,7 @@
             }, 3200);
         }
 
-        // ฟังก์ชันอัจฉริยะ: ย่อขนาดรูปภาพในเครื่องคอมพิวเตอร์ก่อนส่งไปเซฟ เพื่อให้ขนาดไม่เกินโควตาฟรี
+        // ฟังก์ชันบีบอัดรูปภาพ
         function resizeAndCompressImage(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -114,7 +128,6 @@
                         let width = img.width;
                         let height = img.height;
 
-                        // ตั้งค่าความกว้างสูงสุดของรูปไว้ที่ 800px (คมชัดพอดีสำหรับหน้าเว็บพอร์ต)
                         const MAX_WIDTH = 800;
                         if (width > MAX_WIDTH) {
                             height = Math.round((height * MAX_WIDTH) / width);
@@ -127,7 +140,6 @@
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
 
-                        // บีบอัดรูปภาพเป็น JPEG คุณภาพ 70% ซึ่งทำให้ไฟล์เล็กลงเหลือไม่กี่สิบ KB เท่านั้น
                         const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
                         resolve(compressedBase64);
                     };
@@ -136,6 +148,7 @@
             });
         }
 
+        // ฟังก์ชันบันทึกและอัปโหลดงาน
         window.uploadPort = async function() {
             const title = document.getElementById('port-title').value.trim();
             const desc = document.getElementById('port-desc').value.trim();
@@ -149,15 +162,17 @@
             try {
                 showToast('กำลังประมวลผลบีบอัดรูปภาพและบันทึกข้อมูล...', 'warning');
 
-                // ย่อขนาดรูปภาพเป็น Base64 ที่มีขนาดเล็กมากโดยอัตโนมัติ
                 const optimizedImageBase64 = await resizeAndCompressImage(fileInput);
+                const currentUser = auth.currentUser;
 
-                // บันทึกข้อมูลเข้าคอลเลกชัน portfolios ตรงๆ ได้ทันที รวดเร็ว และไม่มีวันติดปัญหาเซิร์ฟเวอร์ล่ม
+                // บันทึกข้อมูลเข้า Firestore พร้อมเก็บข้อมูลสิทธิ์ ID ของผู้ใช้นั้นๆ ไว้ด้วย
                 await addDoc(collection(db, 'portfolios'), {
                     title: title,
                     description: desc,
                     imageUrl: optimizedImageBase64,
                     fileType: 'image/jpeg',
+                    userId: currentUser ? currentUser.uid : 'anonymous',
+                    userEmail: currentUser ? currentUser.email : 'anonymous',
                     createdAt: new Date()
                 });
 

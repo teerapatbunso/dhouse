@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ผลงานที่เก็บไว้ | DHouse</title>
+    <title>คลังแชร์พอร์ตโฟลิโอ & ประสบการณ์ | DHouse</title>
     <link rel="stylesheet" href="bk.css">
 </head>
 <body class="portfolio-page-body">
     <nav class="navbar">
         <div class="nav-left">
             <div class="profile-pill">
-                <div class="profile-avatar">👤</div>
-                <span class="profile-label">DHouse</span>
+                <div class="profile-avatar"><a href="Profile.html" style="text-decoration:none; color:#ffffff;">👤</a></div>
+                <span class="profile-label" id="nav-username">DHouse</span>
             </div>
         </div>
 
@@ -25,22 +25,23 @@
 
     <main class="portfolio-page">
         <section class="portfolio-header">
-            <p class="contact-eyebrow">ผลงานที่บันทึกไว้</p>
-            <h1>แกลเลอรีผลงานพอร์ตโฟลิโอ</h1>
-            <p>หน้าแสดงผลงานที่คุณอัปโหลดเก็บไว้ในระบบ เพื่อให้ทุกชิ้นงานอยู่ในที่เดียวและดูเป็นทางการ</p>
-            <div class="portfolio-actions">
-                <a class="detail-link" href="upload.html">เพิ่มผลงานใหม่</a>
+            <p class="contact-eyebrow">DHouse Community</p>
+            <h1>คลังแชร์พอร์ตโฟลิโอ & ประสบการณ์</h1>
+            <p>พื้นที่รวบรวมตัวอย่างพอร์ตโฟลิโอจากรุ่นพี่ เพื่อเป็นแนวทาง แรงบันดาลใจ และให้คำแนะนำแก่รุ่นน้องในการศึกษาต่อ</p>
+            <div class="portfolio-actions" style="margin-top: 20px;">
+                <a href="upload.html" class="portfolio-btn" style="display: inline-block; padding: 12px 24px; background: #6d28d9; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 12px rgba(109,40,217,0.3);">✨ ร่วมแชร์พอร์ตของคุณที่นี่</a>
             </div>
         </section>
 
-        <section class="portfolio-showcase">
-            <div id="portfolioList" class="portfolio-grid"></div>
+        <section class="portfolio-grid" id="portfolio-list">
+            <div class="portfolio-empty">กำลังโหลดคลังผลงานพอร์ตโฟลิโอ...</div>
         </section>
     </main>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
@@ -54,57 +55,72 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const portfolioList = document.getElementById('portfolioList');
+        const auth = getAuth(app);
 
-        function escapeHtml(text) {
-            return String(text || '').replace(/[&<>"']/g, (char) => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            }[char]));
+        // เช็คสถานะเพื่อเปลี่ยนชื่อที่มุม Navbar ด้านบน (ถ้าล็อกอินอยู่)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const displayName = user.displayName || user.email.split('@')[0];
+                document.getElementById('nav-username').innerText = displayName;
+            }
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;")
+                      .replace(/'/g, "&#039;");
         }
 
-        function formatTimestamp(value) {
-            if (!value) return 'ไม่ระบุวันที่';
-            if (typeof value.toDate === 'function') {
-                return value.toDate().toLocaleDateString('th-TH');
-            }
-            return new Date(value).toLocaleDateString('th-TH');
+        function formatTimestamp(timestamp) {
+            if (!timestamp) return 'ไม่ระบุเวลา';
+            const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+            return date.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
         }
 
         async function loadPortfolio() {
+            const portfolioList = document.getElementById('portfolio-list');
             try {
+                // ดึงผลงานทั้งหมดจากฐานข้อมูลเรียงตามเวลาล่าสุด (สไตล์แชร์ประสบการณ์คอมมูนิตี้)
                 const q = query(collection(db, 'portfolios'), orderBy('createdAt', 'desc'));
                 const snapshot = await getDocs(q);
 
                 if (snapshot.empty) {
-                    portfolioList.innerHTML = '<div class="portfolio-empty">ยังไม่มีผลงานที่บันทึกไว้ในระบบ</div>';
+                    portfolioList.innerHTML = '<div class=\"portfolio-empty\">ยังไม่มีรุ่นพี่มาแชร์พอร์ตโฟลิโอในระบบ มาร่วมแชร์เป็นคนแรกกันเลย!</div>';
                     return;
                 }
 
                 portfolioList.innerHTML = snapshot.docs.map((docSnap) => {
                     const data = docSnap.data();
                     const image = data.imageUrl || 'img/banner-1.svg';
-                    const title = escapeHtml(data.title || 'Untitled');
+                    const title = escapeHtml(data.title || 'ไม่มีชื่อผลงาน');
                     const description = escapeHtml(data.description || 'ไม่มีคำอธิบาย');
                     const date = escapeHtml(formatTimestamp(data.createdAt));
+                    
+                    // ดึงข้อมูลผู้โพสต์ (ถ้าไม่มีชื่อจริงให้ใช้อีเมล)
+                    const ownerName = escapeHtml(data.userEmail ? (data.userEmail.split('@')[0]) : 'ผู้แบ่งปันประสบการณ์');
 
                     return `
                         <article class="portfolio-item">
-                            <img src="${image}" alt="${title}">
-                            <div class="portfolio-item-body">
-                                <span class="portfolio-date">${date}</span>
-                                <h3>${title}</h3>
-                                <p>${description}</p>
+                            <img src="${image}" alt="${title}" style="width:100%; height:200px; object-fit:cover; border-radius:8px 8px 0 0;">
+                            <div class="portfolio-item-body" style="padding: 16px;">
+                                <span class="portfolio-date" style="font-size:12px; color:#888;">📅 แชร์เมื่อ: ${date}</span>
+                                <h3 style="margin: 8px 0 4px 0; color:#4b1d80;">${title}</h3>
+                                <p style="font-size: 13px; color: #6d28d9; font-weight: bold; margin-bottom: 8px;">👤 โดยพี่: ${ownerName}</p>
+                                <p style="font-size: 14px; color: #555; line-height: 1.5;">${description}</p>
                             </div>
                         </article>
                     `;
                 }).join('');
             } catch (error) {
                 console.error(error);
-                portfolioList.innerHTML = '<div class="portfolio-empty">ไม่สามารถโหลดผลงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';
+                portfolioList.innerHTML = '<div class=\"portfolio-empty\">ไม่สามารถโหลดผลงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';
             }
         }
 
