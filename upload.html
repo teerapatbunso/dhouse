@@ -14,10 +14,9 @@
                 <span class="profile-label">DHouse</span>
             </div>
         </div>
-
         <div class="nav-right">
-            <a href="index.html" class="nav-item">H</a>
-            <a href="portfolio.html" class="nav-item">P</a>
+            <a href="index.html" class="nav-item">หน้าแรก</a>
+            <a href="portfolio.html" class="nav-item">โปรไฟล์</a>
             <a href="index.html#N" class="nav-item">ม.</a>
             <a href="contact.html" class="nav-item">ต.</a>
         </div>
@@ -28,7 +27,7 @@
             <div class="upload-header">
                 <p class="contact-eyebrow">อัปโหลดผลงาน</p>
                 <h1>เพิ่มผลงานพอร์ตโฟลิโอใหม่</h1>
-                <p>กรอกข้อมูลผลงานด้านล่างเพื่อเก็บลงระบบและแสดงในหน้าแกลเลอรีผลงานของคุณ</p>
+                <p>เลือกไฟล์รูปภาพ (.png, .jpg) ระบบจะปรับขนาดและบันทึกลงแกลเลอรีให้ทันที</p>
             </div>
 
             <div class="upload-form">
@@ -39,12 +38,12 @@
 
                 <label class="field">
                     รายละเอียด / คำแนะนำผลงาน
-                    <textarea id="port-desc" placeholder="อธิบายเกี่ยวกับผลงานชิ้นนี้ หรือคำแนะนำการใช้งาน..."></textarea>
+                    <textarea id="port-desc" placeholder="อธิบายเกี่ยวกับผลงานชิ้นนี้..."></textarea>
                 </label>
 
                 <label class="field">
-                    รูปภาพผลงาน
-                    <input type="file" id="port-image" accept="image/*">
+                    ไฟล์รูปภาพผลงาน (.png, .jpg)
+                    <input type="file" id="port-file" accept="image/*">
                 </label>
 
                 <button id="submitUpload" type="button" onclick="uploadPort()">บันทึกและอัปโหลดผลงาน</button>
@@ -60,7 +59,6 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
@@ -74,7 +72,6 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const storage = getStorage(app);
         
         const toastContainer = document.createElement('div');
         toastContainer.className = 'toast-container';
@@ -83,71 +80,98 @@
         function showToast(message, type = 'warning') {
             const toast = document.createElement('div');
             toast.className = `toast toast-${type}`;
-
             const icon = document.createElement('div');
             icon.className = 'toast-icon';
             icon.textContent = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-
             const content = document.createElement('div');
             content.className = 'toast-content';
-
             const title = document.createElement('strong');
             title.textContent = type === 'success' ? 'สำเร็จ' : type === 'error' ? 'เกิดข้อผิดพลาด' : 'แจ้งเตือน';
-
             const text = document.createElement('span');
             text.textContent = message;
-
             content.appendChild(title);
             content.appendChild(text);
             toast.appendChild(icon);
             toast.appendChild(content);
             toastContainer.appendChild(toast);
-
             requestAnimationFrame(() => toast.classList.add('show'));
-
             setTimeout(() => {
                 toast.classList.remove('show');
                 setTimeout(() => toast.remove(), 280);
             }, 3200);
         }
 
-       // ฟังก์ชันใหม่: ข้ามขั้นตอนอัปโหลดไฟล์รูปเพื่อไม่ให้ติด CORS แล้วบันทึกข้อมูลทันที!
+        // ฟังก์ชันอัจฉริยะ: ย่อขนาดรูปภาพในเครื่องคอมพิวเตอร์ก่อนส่งไปเซฟ เพื่อให้ขนาดไม่เกินโควตาฟรี
+        function resizeAndCompressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        // ตั้งค่าความกว้างสูงสุดของรูปไว้ที่ 800px (คมชัดพอดีสำหรับหน้าเว็บพอร์ต)
+                        const MAX_WIDTH = 800;
+                        if (width > MAX_WIDTH) {
+                            height = Math.round((height * MAX_WIDTH) / width);
+                            width = MAX_WIDTH;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        // บีบอัดรูปภาพเป็น JPEG คุณภาพ 70% ซึ่งทำให้ไฟล์เล็กลงเหลือไม่กี่สิบ KB เท่านั้น
+                        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                        resolve(compressedBase64);
+                    };
+                };
+                reader.onerror = error => reject(error);
+            });
+        }
+
         window.uploadPort = async function() {
             const title = document.getElementById('port-title').value.trim();
             const desc = document.getElementById('port-desc').value.trim();
-            
-            // ตรงนี้เราแถมลิงก์รูปภาพตัวอย่างสวยๆ ไว้ให้ระบบดึงไปแสดงผลก่อน
-            const defaultImageUrl = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop";
+            const fileInput = document.getElementById('port-file').files[0];
 
-            if (!title || !desc) {
-                showToast('กรุณากรอกชื่อและรายละเอียดผลงานให้ครบถ้วนนะครับ', 'warning');
+            if (!title || !desc || !fileInput) {
+                showToast('กรุณากรอกข้อมูลและเลือกรูปภาพให้ครบถ้วนนะครับ', 'warning');
                 return;
             }
 
             try {
-                showToast('กำลังบันทึกข้อมูลลงระบบฐานข้อมูล...', 'warning');
+                showToast('กำลังประมวลผลบีบอัดรูปภาพและบันทึกข้อมูล...', 'warning');
 
-                // บันทึกข้อมูลข้อความตรงเข้า Firestore Database ทันที (วิธีนี้จะไม่ติดบล็อก CORS)
+                // ย่อขนาดรูปภาพเป็น Base64 ที่มีขนาดเล็กมากโดยอัตโนมัติ
+                const optimizedImageBase64 = await resizeAndCompressImage(fileInput);
+
+                // บันทึกข้อมูลเข้าคอลเลกชัน portfolios ตรงๆ ได้ทันที รวดเร็ว และไม่มีวันติดปัญหาเซิร์ฟเวอร์ล่ม
                 await addDoc(collection(db, 'portfolios'), {
                     title: title,
                     description: desc,
-                    imageUrl: defaultImageUrl, // ใช้รูปภาพตั้งต้นเพื่อให้หน้าแรกโชว์งานได้สวยๆ
+                    imageUrl: optimizedImageBase64,
+                    fileType: 'image/jpeg',
                     createdAt: new Date()
                 });
 
-                showToast('อัปโหลดผลงานและข้อมูลสำเร็จแล้ว! 🎉', 'success');
+                showToast('บันทึกผลงานและรูปภาพเรียบร้อยแล้ว! 🎉', 'success');
                 
-                // ล้างข้อมูลในช่องกรอกหลังทำเสร็จ
                 document.getElementById('port-title').value = '';
                 document.getElementById('port-desc').value = '';
-                document.getElementById('port-image').value = '';
+                document.getElementById('port-file').value = '';
                 
             } catch (error) {
                 showToast('เกิดข้อผิดพลาด: ' + error.message, 'error');
                 console.error(error);
             }
         }
-        
     </script>
 </body>
 </html>
