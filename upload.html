@@ -27,7 +27,7 @@
             <div class="upload-header">
                 <p class="contact-eyebrow">อัปโหลดผลงาน</p>
                 <h1>เพิ่มผลงานพอร์ตโฟลิโอใหม่</h1>
-                <p>เลือกไฟล์รูปภาพ (.png, .jpg) ระบบจะปรับขนาดและบันทึกลงแกลเลอรีให้ทันที</p>
+                <p>เลือกไฟล์รูปภาพ (.png, .jpg) หรือไฟล์ PDF (.pdf) เพื่อบันทึกลงแกลเลอรี</p>
             </div>
 
             <div class="upload-form">
@@ -42,8 +42,8 @@
                 </label>
 
                 <label class="field">
-                    ไฟล์รูปภาพผลงาน (.png, .jpg)
-                    <input type="file" id="port-file" accept="image/*">
+                    ไฟล์รูปภาพผลงาน หรือไฟล์ PDF (.png, .jpg, .pdf)
+                    <input type="file" id="port-file" accept="image/png, image/jpeg, application/pdf">
                 </label>
 
                 <button id="submitUpload" type="button" onclick="uploadPort()">บันทึกและอัปโหลดผลงาน</button>
@@ -75,13 +75,11 @@
         const db = getFirestore(app);
         const auth = getAuth(app);
         
-        // 🔒 ระบบล็อกความปลอดภัย: ถ้าแอบเข้ามาโดยไม่ล็อกอิน จะดีดกลับหน้าล็อกอินทันที
         onAuthStateChanged(auth, (user) => {
             if (!user) {
                 alert('กรุณาเข้าสู่ระบบก่อนเข้ามายังหน้าอัปโหลดผลงานนะครับ');
                 window.location.href = 'login.html';
             } else {
-                // ดึงชื่อมาแสดงที่มุมซ้ายบน Navbar
                 const displayName = user.displayName || user.email.split('@')[0];
                 document.getElementById('nav-username').textContent = displayName;
             }
@@ -115,69 +113,87 @@
             }, 3200);
         }
 
-        // ฟังก์ชันบีบอัดรูปภาพ
-        function resizeAndCompressImage(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = function(event) {
-                    const img = new Image();
-                    img.src = event.target.result;
-                    img.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-
-                        const MAX_WIDTH = 800;
-                        if (width > MAX_WIDTH) {
-                            height = Math.round((height * MAX_WIDTH) / width);
-                            width = MAX_WIDTH;
-                        }
-
-                        canvas.width = width;
-                        canvas.height = height;
-
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-
-                        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
-                        resolve(compressedBase64);
-                    };
-                };
-                reader.onerror = error => reject(error);
-            });
-        }
-
-        // ฟังก์ชันบันทึกและอัปโหลดงาน
+        // 🚀 ฟังก์ชันบันทึกและอัปโหลดงานผ่าน Google Drive & Firestore
         window.uploadPort = async function() {
             const title = document.getElementById('port-title').value.trim();
             const desc = document.getElementById('port-desc').value.trim();
             const fileInput = document.getElementById('port-file').files[0];
 
             if (!title || !desc || !fileInput) {
-                showToast('กรุณากรอกข้อมูลและเลือกรูปภาพให้ครบถ้วนนะครับ', 'warning');
+                showToast('กรุณากรอกข้อมูลและเลือกไฟล์ให้ครบถ้วนนะครับ', 'warning');
+                return;
+            }
+
+            // จำกัดขนาดไฟล์ที่ 10MB เพื่อส่งข้อมูลได้อย่างเสถียร
+            if (fileInput.size > 10 * 1024 * 1024) {
+                showToast('ไฟล์มีขนาดใหญ่เกิน 10MB ครับ กรุณาลดขนาดไฟล์ก่อนส่ง', 'error');
                 return;
             }
 
             try {
-                showToast('กำลังประมวลผลบีบอัดรูปภาพและบันทึกข้อมูล...', 'warning');
+                showToast('กำลังประมวลผลไฟล์และอัปโหลดไปที่ Google Drive...', 'warning');
 
-                const optimizedImageBase64 = await resizeAndCompressImage(fileInput);
+                // 1. แปลงไฟล์เป็น Base64
+                const base64Data = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(fileInput);
+                    reader.onload = () => resolve(reader.result.split(',')[1]);
+                    reader.onerror = error => reject(error);
+                });
+
+             // ⚠️ ตรวจสอบบรรทัดนี้ให้ดี: ต้องเขียนโครงสร้างแบบนี้เป๊ะ ๆ และใส่ URL ของคุณไว้ข้างในเครื่องหมายคำพูดครับ
+                const googleWebAppUrl = "https://script.google.com/macros/s/AKfycbystXd3eZz7lgxCOMrXQBmTUKZs8EQOzXp2UD98krRNcUs3biGCLT4nHlBLPWbOHC2b/exec";
+
+                // 2. ส่งข้อมูลไปที่ Google Apps Script
                 const currentUser = auth.currentUser;
+                const driveResponse = await fetch(googleWebAppUrl, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        title: title,
+                        description: desc,
+                        userEmail: currentUser ? currentUser.email : 'anonymous',
+                        filename: fileInput.name,
+                        mimeType: fileInput.type,
+                        base64: base64Data
+                    })
+                });
 
-                // บันทึกข้อมูลเข้า Firestore พร้อมเก็บข้อมูลสิทธิ์ ID ของผู้ใช้นั้นๆ ไว้ด้วย
+                if (!driveResponse.ok) {
+                    throw new Error(`เซิร์ฟเวอร์ตอบกลับผิดพลาด สเตตัส: ${driveResponse.status}`);
+                }
+
+                // ดึงข้อความดิบออกมาก่อนแปลง เพื่อวิเคราะห์กรณีที่ Google ตอบกลับมาเป็น HTML Error Page
+                const responseText = await driveResponse.text();
+                let driveResult;
+                try {
+                    driveResult = JSON.parse(responseText);
+                } catch (e) {
+                    console.error("ผลลัพธ์ดิบจาก Google Apps Script:", responseText);
+                    throw new Error("หลังบ้าน Google Apps Script ตอบกลับข้อมูลผิดรูปแบบ (โปรดตรวจการตั้งค่า Deployment ของสคริปต์)");
+                }
+
+                if (driveResult.status !== "success") {
+                    throw new Error(driveResult.message || "การอัปโหลดไฟล์ลง Google Drive ล้มเหลว");
+                }
+
+                const uploadedFileUrl = driveResult.fileUrl; // รับลิงก์แชร์ของไฟล์
+
+                showToast('บันทึกไฟล์ใน Drive สำเร็จ! กำลังบันทึกข้อมูลเข้าสู่คลัง...', 'warning');
+
+                // 3. บันทึกข้อมูลและลิงก์ไฟล์ลง Cloud Firestore
                 await addDoc(collection(db, 'portfolios'), {
                     title: title,
                     description: desc,
-                    imageUrl: optimizedImageBase64,
-                    fileType: 'image/jpeg',
+                    imageUrl: uploadedFileUrl, // บันทึก URL บน Google Drive
+                    fileType: fileInput.type,
                     userId: currentUser ? currentUser.uid : 'anonymous',
                     userEmail: currentUser ? currentUser.email : 'anonymous',
                     createdAt: new Date()
                 });
 
-                showToast('บันทึกผลงานและรูปภาพเรียบร้อยแล้ว! 🎉', 'success');
+                showToast('แชร์พอร์ตโฟลิโอของคุณสำเร็จแล้ว! 🎉', 'success');
                 
+                // ล้างฟอร์ม
                 document.getElementById('port-title').value = '';
                 document.getElementById('port-desc').value = '';
                 document.getElementById('port-file').value = '';

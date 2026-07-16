@@ -3,44 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คลังแชร์พอร์ตโฟลิโอ & ประสบการณ์ | DHouse</title>
+    <title>คลังผลงานทั้งหมด - DHouse Port</title>
     <link rel="stylesheet" href="bk.css">
+    <style>
+        /* สไตล์เสริมสำหรับการจัดเรียง Grid และปุ่มจัดการในการ์ด */
+        .portfolio-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .no-data {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 50px;
+            background: #f8fafc;
+            border-radius: 12px;
+            color: #64748b;
+            border: 2px dashed #e2e8f0;
+        }
+        .loading-spinner {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #3b82f6;
+        }
+        /* ปุ่มจัดการ (แก้ไข/ลบ) */
+        .action-buttons-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-edit {
+            background-color: #f59e0b;
+            color: white;
+        }
+        .btn-edit:hover {
+            background-color: #d97706;
+        }
+        .btn-delete {
+            background-color: #ef4444;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #dc2626;
+        }
+    </style>
 </head>
 <body class="portfolio-page-body">
     <nav class="navbar">
         <div class="nav-left">
             <div class="profile-pill">
-                <div class="profile-avatar"><a href="Profile.html" style="text-decoration:none; color:#ffffff;">👤</a></div>
-                <span class="profile-label" id="nav-username">DHouse</span>
+                <div class="profile-avatar">👤</div>
+                <span class="profile-label" id="nav-username">กำลังโหลด...</span>
             </div>
         </div>
-
         <div class="nav-right">
-            <a href="index.html" class="nav-item">H</a>
-            <a href="portfolio.html" class="nav-item">P</a>
+            <a href="index.html" class="nav-item">หน้าแรก</a>
+            <a href="portfolio.html" class="nav-item active">โปรไฟล์</a>
+            <a href="upload.html" class="nav-item">อัปโหลดงาน</a>
             <a href="index.html#N" class="nav-item">ม.</a>
             <a href="contact.html" class="nav-item">ต.</a>
         </div>
     </nav>
 
-    <main class="portfolio-page">
-        <section class="portfolio-header">
-            <p class="contact-eyebrow">DHouse Community</p>
-            <h1>คลังแชร์พอร์ตโฟลิโอ & ประสบการณ์</h1>
-            <p>พื้นที่รวบรวมตัวอย่างพอร์ตโฟลิโอจากรุ่นพี่ เพื่อเป็นแนวทาง แรงบันดาลใจ และให้คำแนะนำแก่รุ่นน้องในการศึกษาต่อ</p>
-            <div class="portfolio-actions" style="margin-top: 20px;">
-                <a href="upload.html" class="portfolio-btn" style="display: inline-block; padding: 12px 24px; background: #6d28d9; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 12px rgba(109,40,217,0.3);">✨ ร่วมแชร์พอร์ตของคุณที่นี่</a>
-            </div>
-        </section>
+    <main class="portfolio-container">
+        <header class="portfolio-header">
+            <p class="contact-eyebrow" style="text-align: center; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; color: #3b82f6; font-weight: 700; margin-bottom: 8px;">DHouse Gallery</p>
+            <h1>คลังสะสมผลงานพอร์ตโฟลิโอ</h1>
+            <p>รวมรวมรูปภาพกิจกรรม เกียรติบัตร และไฟล์เอกสารผลงานที่บันทึกไว้ในระบบ</p>
+        </header>
 
-        <section class="portfolio-grid" id="portfolio-list">
-            <div class="portfolio-empty">กำลังโหลดคลังผลงานพอร์ตโฟลิโอ...</div>
-        </section>
+        <div class="portfolio-grid" id="portfolio-grid">
+            <div class="loading-spinner" id="loading-view">กำลังโหลดข้อมูลผลงานของคุณ...</div>
+        </div>
     </main>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, deleteDoc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -57,74 +120,191 @@
         const db = getFirestore(app);
         const auth = getAuth(app);
 
-        // เช็คสถานะเพื่อเปลี่ยนชื่อที่มุม Navbar ด้านบน (ถ้าล็อกอินอยู่)
+        let currentUserId = null;
+
+        // 🔒 ตรวจสอบสิทธิ์การเข้าใช้งาน
         onAuthStateChanged(auth, (user) => {
             if (user) {
+                currentUserId = user.uid;
                 const displayName = user.displayName || user.email.split('@')[0];
-                document.getElementById('nav-username').innerText = displayName;
+                document.getElementById('nav-username').textContent = displayName;
+                loadPortfolios();
+            } else {
+                alert('กรุณาเข้าสู่ระบบก่อนใช้งานนะครับ');
+                window.location.href = 'login.html';
             }
         });
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/&/g, "&amp;")
-                      .replace(/</g, "&lt;")
-                      .replace(/>/g, "&gt;")
-                      .replace(/"/g, "&quot;")
-                      .replace(/'/g, "&#039;");
-        }
-
-        function formatTimestamp(timestamp) {
-            if (!timestamp) return 'ไม่ระบุเวลา';
-            const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-            return date.toLocaleDateString('th-TH', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-        }
-
-        async function loadPortfolio() {
-            const portfolioList = document.getElementById('portfolio-list');
+        // 📥 ดึงข้อมูลผลงาน
+        async function loadPortfolios() {
+            const gridContainer = document.getElementById('portfolio-grid');
             try {
-                // ดึงผลงานทั้งหมดจากฐานข้อมูลเรียงตามเวลาล่าสุด (สไตล์แชร์ประสบการณ์คอมมูนิตี้)
-                const q = query(collection(db, 'portfolios'), orderBy('createdAt', 'desc'));
-                const snapshot = await getDocs(q);
+                const q = query(collection(db, "portfolios"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                gridContainer.innerHTML = "";
 
-                if (snapshot.empty) {
-                    portfolioList.innerHTML = '<div class=\"portfolio-empty\">ยังไม่มีรุ่นพี่มาแชร์พอร์ตโฟลิโอในระบบ มาร่วมแชร์เป็นคนแรกกันเลย!</div>';
+                if (querySnapshot.empty) {
+                    gridContainer.innerHTML = `
+                        <div class="no-data">
+                            <span style="font-size: 3rem;">📂</span>
+                            <h3>ยังไม่มีการอัปโหลดผลงานในระบบ</h3>
+                            <p>คุณสามารถเริ่มต้นเพิ่มผลงานแรกของคุณได้ที่หน้าอัปโหลดครับ</p>
+                            <a href="upload.html" style="display: inline-block; margin-top: 15px; padding: 10px 20px; background: #3b82f6; color: white; text-decoration: none; border-radius: 8px;">ไปหน้าอัปโหลดผลงาน</a>
+                        </div>
+                    `;
                     return;
                 }
 
-                portfolioList.innerHTML = snapshot.docs.map((docSnap) => {
-                    const data = docSnap.data();
-                    const image = data.imageUrl || 'img/banner-1.svg';
-                    const title = escapeHtml(data.title || 'ไม่มีชื่อผลงาน');
-                    const description = escapeHtml(data.description || 'ไม่มีคำอธิบาย');
-                    const date = escapeHtml(formatTimestamp(data.createdAt));
-                    
-                    // ดึงข้อมูลผู้โพสต์ (ถ้าไม่มีชื่อจริงให้ใช้อีเมล)
-                    const ownerName = escapeHtml(data.userEmail ? (data.userEmail.split('@')[0]) : 'ผู้แบ่งปันประสบการณ์');
+                querySnapshot.forEach((doc) => {
+                    gridContainer.innerHTML += createPortfolioCard(doc);
+                });
 
-                    return `
-                        <article class="portfolio-item">
-                            <img src="${image}" alt="${title}" style="width:100%; height:200px; object-fit:cover; border-radius:8px 8px 0 0;">
-                            <div class="portfolio-item-body" style="padding: 16px;">
-                                <span class="portfolio-date" style="font-size:12px; color:#888;">📅 แชร์เมื่อ: ${date}</span>
-                                <h3 style="margin: 8px 0 4px 0; color:#4b1d80;">${title}</h3>
-                                <p style="font-size: 13px; color: #6d28d9; font-weight: bold; margin-bottom: 8px;">👤 โดยพี่: ${ownerName}</p>
-                                <p style="font-size: 14px; color: #555; line-height: 1.5;">${description}</p>
-                            </div>
-                        </article>
-                    `;
-                }).join('');
             } catch (error) {
-                console.error(error);
-                portfolioList.innerHTML = '<div class=\"portfolio-empty\">ไม่สามารถโหลดผลงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';
+                console.error("Error:", error);
+                gridContainer.innerHTML = `<div class="no-data" style="color: #ef4444;">เกิดข้อผิดพลาด: ${error.message}</div>`;
             }
         }
 
-        loadPortfolio();
+        // 🎨 วาดโครงสร้างการ์ด (พร้อมระบบแสดงปุ่มลบ/แก้ไข เฉพาะเจ้าของผลงาน)
+        function createPortfolioCard(docSnap) {
+            const data = docSnap.data();
+            const id = docSnap.id;
+            const title = data.title || 'ผลงานไม่มีชื่อ';
+            const desc = data.description || 'ไม่มีคำอธิบายผลงาน';
+            const userEmail = data.userEmail || 'ไม่ระบุผู้ส่ง';
+            const fileUrl = data.imageUrl || '#';
+            const isOwner = currentUserId === data.userId; // เช็คว่าเป็นเจ้าของผลงานชิ้นนี้ไหม
+
+            const isPDF = (data.fileType === "application/pdf") || 
+                          (fileUrl.toLowerCase().includes('.pdf')) ||
+                          (data.filename && data.filename.toLowerCase().includes('.pdf'));
+
+            let backgroundCoverUrl = isPDF ? "https://cdn-icons-png.flaticon.com/512/4140/4140048.png" : fileUrl;
+
+            return `
+                <div class="portfolio-card" id="card-${id}" style="
+                    background: #ffffff;
+                    border-radius: 16px;
+                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+                    overflow: hidden;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    flex-direction: column;
+                    border: 1px solid #eef2f5;
+                    position: relative;
+                ">
+                    <div style="
+                        background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%), url('${backgroundCoverUrl}');
+                        background-size: cover;
+                        background-position: center;
+                        height: 200px;
+                        position: relative;
+                        width: 100%;
+                    ">
+                        <span style="
+                            position: absolute;
+                            top: 12px;
+                            right: 12px;
+                            background: ${isPDF ? '#ef4444' : '#10b981'};
+                            color: #ffffff;
+                            padding: 6px 12px;
+                            border-radius: 30px;
+                            font-size: 11px;
+                            font-weight: bold;
+                        ">${isPDF ? '📄 PDF' : '🖼️ รูปภาพ'}</span>
+
+                        <div style="
+                            position: absolute;
+                            bottom: 12px;
+                            left: 16px;
+                            color: #ffffff;
+                            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+                            font-size: 13px;
+                        ">
+                            <span>👤 โดย: <strong>${userEmail.split('@')[0]}</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+                        <div>
+                            <h3 style="margin: 0 0 8px 0; font-size: 1.15rem; font-weight: 700; color: #1e293b;" id="title-text-${id}">${title}</h3>
+                            <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin: 0 0 20px 0;" id="desc-text-${id}">${desc}</p>
+                        </div>
+                        
+                        <div>
+                            <a href="${fileUrl}" target="_blank" style="
+                                display: block;
+                                padding: 10px;
+                                background: ${isPDF ? '#ef4444' : '#3b82f6'};
+                                color: white;
+                                text-decoration: none;
+                                border-radius: 8px;
+                                font-size: 14px;
+                                text-align: center;
+                                font-weight: bold;
+                            ">เปิดดูไฟล์งาน</a>
+
+                            ${isOwner ? `
+                                <div class="action-buttons-group">
+                                    <button class="action-btn btn-edit" onclick="editPortfolio('${id}')">✏️ แก้ไข</button>
+                                    <button class="action-btn btn-delete" onclick="deletePortfolio('${id}')">🗑️ ลบ</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ✏️ ฟังก์ชันแก้ไขข้อมูล (หัวข้อ & รายละเอียด)
+        window.editPortfolio = async function(id) {
+            const currentTitle = document.getElementById(`title-text-${id}`).textContent;
+            const currentDesc = document.getElementById(`desc-text-${id}`).textContent;
+
+            const newTitle = prompt("แก้ไขชื่อผลงานของคุณ:", currentTitle);
+            if (newTitle === null) return; // กดยกเลิก
+            
+            const newDesc = prompt("แก้ไขรายละเอียดผลงาน:", currentDesc);
+            if (newDesc === null) return;
+
+            if (!newTitle.trim() || !newDesc.trim()) {
+                alert("กรุณากรอกข้อมูลให้ครบถ้วนนะครับ");
+                return;
+            }
+
+            try {
+                const docRef = doc(db, "portfolios", id);
+                await updateDoc(docRef, {
+                    title: newTitle.trim(),
+                    description: newDesc.trim()
+                });
+                
+                // อัปเดตข้อความบนหน้าเว็บทันทีโดยไม่ต้องโหลดหน้าใหม่
+                document.getElementById(`title-text-${id}`).textContent = newTitle.trim();
+                document.getElementById(`desc-text-${id}`).textContent = newDesc.trim();
+                alert("แก้ไขข้อมูลผลงานเรียบร้อยแล้วครับ! 🎉");
+            } catch (error) {
+                alert("ไม่สามารถแก้ไขข้อมูลได้: " + error.message);
+            }
+        }
+
+        // 🗑️ ฟังก์ชันลบผลงานออกจากระบบ
+        window.deletePortfolio = async function(id) {
+            if (confirm("คุณแน่ใจหรือไม่ว่าต้องการลบผลงานชิ้นนี้ออกจากคลังระบบ?")) {
+                try {
+                    const docRef = doc(db, "portfolios", id);
+                    await deleteDoc(docRef);
+                    
+                    // ลบการ์ดใบนั้นออกจากหน้าจอทันที
+                    const card = document.getElementById(`card-${id}`);
+                    if (card) card.remove();
+                    
+                    alert("ลบผลงานออกจากระบบเรียบร้อยแล้วครับ");
+                } catch (error) {
+                    alert("ไม่สามารถลบข้อมูลได้: " + error.message);
+                }
+            }
+        }
     </script>
 </body>
 </html>
