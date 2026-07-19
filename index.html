@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +7,7 @@
     <link rel="stylesheet" href="bk.css">
 </head>
 <body>
-        <!-- แถบเมนู -->
-    <nav class="navbar">
+        <nav class="navbar">
         <div class="nav-left">
             <div class="profile-pill">
                 <div class="profile-avatar"><a href="Profile.html">👤</a></div>
@@ -18,15 +16,13 @@
         </div>
 
       <div class="nav-right">
-            <a href="index.html" class="nav-item">H</a>
-            <a href="portfolio.html" class="nav-item">P</a>
-            <a href="#N" class="nav-item">ม.</a>
-            <a href="contact.html" class="nav-item">ต.</a>
+            <a href="index.html" class="nav-item">หน้าหลัก</a>
+            <a href="portfolio.html" class="nav-item">Portfolio</a>
+            <a href="#N" class="nav-item">มหาลับ</a>
+            <a href="contact.html" class="nav-item">ติดต่อ</a>
             <a href="login.html" class="nav-item">ล็อกอิน</a>
         </div>
     </nav>
-    <!-- แบนเนอร์ -->
-
     <div class="banner-container">
         <button class="slide-btn prev-btn" onclick="changeSlide(-1)" aria-label="Previous slide">&lt;</button>
 
@@ -34,56 +30,33 @@
             <img src="img/banner-1.svg" alt="banner1" class="banner-img active">
             <img src="img/banner-2.svg" alt="banner2" class="banner-img">
             <img src="img/banner-3.svg" alt="banner3" class="banner-img">
-
-            <div class="banner-content">
-                <h2>ยินดีต้อนรับเข้าสู่ DHouse</h2>
-                <p>รวมพอร์ตฟอริโอและมหาลัยเพื่อเส้นทางสู่อนาคต</p>
-            </div>
-
-            <div class="banner-dots">
-                <span class="dot active" onclick="currentSlide(0)"></span>
-                <span class="dot" onclick="currentSlide(1)"></span>
-                <span class="dot" onclick="currentSlide(2)"></span>
-            </div>
         </div>
 
         <button class="slide-btn next-btn" onclick="changeSlide(1)" aria-label="Next slide">&gt;</button>
-    </div>
 
-<script src="script.js"></script>
-       
-
-    <!-- ช่องค้าหา -->
-    <div class="search-filter-container">
-        <div class="search-box">
-            <span class="search-icon"></span>
-            <input type="text" placeholder="ค้นหาคณะ สาขา หรือมหาลัยที่สน...">
-        </div>
-
-        <div class="filter-group">
-            <button class="filter-btn">ภูมิภาค</button>
-            <button class="filter-btn">คณะ</button>
-            <button class="filter-btn">สาขา</button>
+        <div class="dots-container">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
         </div>
     </div>
 
-    <section class="recommend-section">
-        <div class="recommend-header">
-            <h2><a name="N">แนะนำมหาวิทยาลัย</a></h2>
-        </div>
-
+    <section class="recommend-section" id="N">
+        <h2>มหาวิทยาลัยที่แนะนำ</h2>
+        <p class="section-subtitle">รวบรวมข้อมูลคณะและสาขายอดนิยมเพื่อเป็นแนวทางในการศึกษาต่อ</p>
+        
         <div class="recommend-grid">
             <a href="M-c.html" class="recommend-card">
                 <img class="university-logo" src="img/cmu-logo.svg" alt="CMU logo">
                 <div class="card-badge">ภาคเหนือ</div>
                 <h3>มหาวิทยาลัยเชียงใหม่</h3>
                 <p>คณะวิศวกรรมศาสตร์ · สาขาวิศวกรรมคอมพิวเตอร์</p>
-                <span class="card-detail">เป็นมหาวิทยาลัยชั้นนำของภาคเหนือที่มีชื่อเสียงด้านนวัตกรรมด้าน AI, IoT และการวิจัยเทคโนโลยี</span>
+                <span class="card-detail">โดดเด่นด้านเทคโนโลยี นวัตกรรม และการวิจัย พร้อมสภาพแวดล้อมที่เอื้อต่อการเรียนรู้ในยุคดิจิทัล</span>
                 <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
             </a>
 
             <a href="M-J.html" class="recommend-card">
-                <img class="university-logo" src="img/chula-logo.svg" alt="Chulalongkorn logo">
+                <img class="university-logo" src="img/chula-logo.svg" alt="CHULA logo">
                 <div class="card-badge">ภาคกลาง</div>
                 <h3>จุฬาลงกรณ์มหาวิทยาลัย</h3>
                 <p>คณะพาณิชยศาสตร์และการบัญชี · สาขาบริหารธุรกิจ</p>
@@ -91,7 +64,7 @@
                 <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
             </a>
 
-            <a href="M-S.html" class="recommend-card">
+            <a href="M-s.html" class="recommend-card">
                 <img class="university-logo" src="img/psu-logo.svg" alt="PSU logo">
                 <div class="card-badge">ภาคใต้</div>
                 <h3>มหาวิทยาลัยสงขลานครินทร์</h3>
@@ -105,11 +78,12 @@
                 <div class="card-badge">ภาคกลาง</div>
                 <h3>มหาวิทยาลัยธรรมศาสตร์</h3>
                 <p>คณะนิติศาสตร์ · สาขานิติศาสตร์</p>
-                <span class="card-detail">เป็นมหาวิทยาลัยที่มีชื่อเสียงด้านกฎหมายและสังคมศาสตร์ พร้อมหลักสูตรที่เน้นการคิดวิเคราะห์และการใช้เหตุผล</span>
+                <span class="card-detail">เป็นมหาวิทยาลัยที่มีชื่อเสียงด้านกฎหมายและสังคมศาสตร์ พร้อมหลักสูตรที่เน้นการคิดวิเคราะห์</span>
                 <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
             </a>
         </div>
     </section>
 
+    <script src="script.js"></script>
 </body>
 </html>
