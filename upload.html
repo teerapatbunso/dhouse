@@ -27,166 +27,165 @@
             <div class="upload-header">
                 <p class="contact-eyebrow">อัปโหลดผลงาน</p>
                 <h1>เพิ่มผลงานพอร์ตโฟลิโอใหม่</h1>
-                <p>เลือกไฟล์รูปภาพ (.png, .jpg) หรือไฟล์ PDF (.pdf) เพื่อบันทึกลงแกลเลอรีผลงานของคุณ</p>
+                <p>เลือกไฟล์รูปภาพ (.png, .jpg) หรือไฟล์ PDF (.pdf) เพื่อบันทึกลงแกลเลอรี</p>
             </div>
 
-            <div class="form-group">
-                <label class="form-label" for="port-title">ชื่อผลงาน / หัวข้อ</label>
-                <input class="form-input" type="text" id="port-title" placeholder="เช่น เกียรติบัตรแข่งขันทักษะวิชาการ, พอร์ตยื่นวิศวะ">
-            </div>
+            <div class="upload-form">
+                <label class="field">
+                    ชื่อผลงาน / ชื่อโปรเจกต์
+                    <input type="text" id="port-title" placeholder="เช่น เว็บไซต์ร้านค้าออนไลน์, แอปเครื่องคิดเลข">
+                </label>
 
-            <div class="form-group">
-                <label class="form-label" for="port-desc">รายละเอียดผลงาน</label>
-                <textarea class="form-textarea" id="port-desc" rows="4" placeholder="อธิบายรายละเอียดผลงานชิ้นนี้สั้นๆ เพื่อให้ผู้อื่นเข้าใจง่ายขึ้น"></textarea>
-            </div>
+                <label class="field">
+                    รายละเอียด / คำแนะนำผลงาน
+                    <textarea id="port-desc" placeholder="อธิบายเกี่ยวกับผลงานชิ้นนี้..."></textarea>
+                </label>
 
-            <div class="form-group">
-                <label class="form-label" for="port-file">เลือกไฟล์ผลงานของคุณ</label>
-                <input class="form-input" type="file" id="port-file" accept="image/*,.pdf">
-            </div>
+                <label class="field">
+                    ไฟล์รูปภาพผลงาน หรือไฟล์ PDF (.png, .jpg, .pdf)
+                    <input type="file" id="port-file" accept="image/png, image/jpeg, application/pdf">
+                </label>
 
-            <button class="btn-submit-upload" onclick="uploadFile()">เริ่มอัปโหลดผลงาน</button>
+                <button id="submitUpload" type="button" onclick="uploadPort()">บันทึกและอัปโหลดผลงาน</button>
+
+                <div class="upload-links">
+                    <a href="portfolio.html">◀ กลับหน้าผลงานที่เก็บไว้</a>
+                    <a href="index.html">ดูหน้าเว็บไซต์หลัก ▶</a>
+                </div>
+            </div>
         </section>
     </main>
 
-    <div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;"></div>
-
     <script type="module">
-        // นำเข้าโมดูล Firebase ที่จำเป็น
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // กำหนดค่าคอนฟิก Firebase
         const firebaseConfig = {
-            apiKey: "AIzaSyAs-XXXXXXXXXXXXX",
-            authDomain: "dhouse-77b34.firebaseapp.com",
-            projectId: "dhouse-77b34",
-            storageBucket: "dhouse-77b34.appspot.com",
-            messagingSenderId: "244675762817",
-            appId: "1:244675762817:web:22609ff3d2210692cc2477"
+            apiKey: "AIzaSyB6rhQsFCgcfupJ5_Z9Wfm1MqLBVANIfl8",
+            authDomain: "dhous-aea4d.firebaseapp.com",
+            projectId: "dhous-aea4d",
+            storageBucket: "dhous-aea4d.firebasestorage.app",
+            messagingSenderId: "440092197334",
+            appId: "1:440092197334:web:22609ff3d2210692cc2477",
+            measurementId: "G-ZT0MRHKTBP"
         };
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
         const db = getFirestore(app);
-
-        let currentUser = null;
-
-        // 🍞 ฟังก์ชันช่วยแสดงกล่องข้อความเตือน (Toast Notification)
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.style.padding = '12px 24px';
-            toast.style.marginBottom = '10px';
-            toast.style.borderRadius = '8px';
-            toast.style.color = '#fff';
-            toast.style.fontWeight = '600';
-            toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
-            toast.style.transition = 'all 0.3s ease';
-            
-            if(type === 'success') toast.style.background = '#10b981';
-            else if(type === 'error') toast.style.background = '#ef4444';
-            else toast.style.background = '#f59e0b'; // warning/info
-            
-            toast.innerText = message;
-            container.appendChild(toast);
-            
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // 🔒 ตรวจสอบความปลอดภัย: เช็คสถานะการเข้าสู่ระบบ
+        const auth = getAuth(app);
+        
         onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                
-                /* ==========================================================================
-                   🛠️ จุดที่แก้ไขเพิ่ม: ดึงชื่อผู้ใช้มาแสดงบน Navbar ของหน้าอัปโหลดโดยอัตโนมัติ
-                   หากผู้ใช้ไม่ได้ตั้งชื่อ (displayName) ระบบจะดึงข้อความหน้าเครื่องหมาย @ ของอีเมลมาใช้แทน
-                   ========================================================================== */
-                const displayName = user.displayName || user.email.split('@')[0];
-                document.getElementById('nav-username').innerText = displayName;
-                
-            } else {
-                // หากไม่ได้ล็อกอิน ให้เด้งกลับไปหน้า login.html ทันที
+            if (!user) {
+                alert('กรุณาเข้าสู่ระบบก่อนเข้ามายังหน้าอัปโหลดผลงานนะครับ');
                 window.location.href = 'login.html';
+            } else {
+                const displayName = user.displayName || user.email.split('@')[0];
+                document.getElementById('nav-username').textContent = displayName;
             }
         });
 
-        // 📁 ฟังก์ชันอัปโหลดไฟล์ไปยัง Google Drive และบันทึกข้อมูลลง Firestore
-        window.uploadFile = async function() {
-            const titleInput = document.getElementById('port-title');
-            const descInput = document.getElementById('port-desc');
-            const fileInput = document.getElementById('port-file');
+        const toastContainer = document.createElement('div');
+        toastContainer.className = 'toast-container';
+        document.body.appendChild(toastContainer);
 
-            const title = titleInput.value.trim();
-            const desc = descInput.value.trim();
-            
-            /* ==========================================================================
-               🛠️ จุดที่แก้ไข: ดึงออบเจกต์ไฟล์ชิ้นแรกสุดออกจากตัวคลังอินพุต (.files[0])
-               เพื่อใช้ดึงขนาด ประเภท และข้อมูลสำหรับนำไปแปลงเป็น Base64 ได้อย่างถูกต้อง
-               ========================================================================== */
-            const file = fileInput.files[0]; 
+        function showToast(message, type = 'warning') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = document.createElement('div');
+            icon.className = 'toast-icon';
+            icon.textContent = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+            const content = document.createElement('div');
+            content.className = 'toast-content';
+            const title = document.createElement('strong');
+            title.textContent = type === 'success' ? 'สำเร็จ' : type === 'error' ? 'เกิดข้อผิดพลาด' : 'แจ้งเตือน';
+            const text = document.createElement('span');
+            text.textContent = message;
+            content.appendChild(title);
+            content.appendChild(text);
+            toast.appendChild(icon);
+            toast.appendChild(content);
+            toastContainer.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('show'));
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 280);
+            }, 3200);
+        }
 
-            if (!title || !desc || !file) {
-                showToast('กรุณากรอกข้อมูลและเลือกไฟล์ผลงานให้ครบถ้วนนะคร้าบ', 'warning');
+        // 🚀 ฟังก์ชันบันทึกและอัปโหลดงานผ่าน Google Drive & Firestore
+        window.uploadPort = async function() {
+            const title = document.getElementById('port-title').value.trim();
+            const desc = document.getElementById('port-desc').value.trim();
+            const fileInput = document.getElementById('port-file').files[0];
+
+            if (!title || !desc || !fileInput) {
+                showToast('กรุณากรอกข้อมูลและเลือกไฟล์ให้ครบถ้วนนะครับ', 'warning');
+                return;
+            }
+
+            // จำกัดขนาดไฟล์ที่ 10MB เพื่อส่งข้อมูลได้อย่างเสถียร
+            if (fileInput.size > 10 * 1024 * 1024) {
+                showToast('ไฟล์มีขนาดใหญ่เกิน 10MB ครับ กรุณาลดขนาดไฟล์ก่อนส่ง', 'error');
                 return;
             }
 
             try {
-                showToast('กำลังเตรียมอัปโหลดไฟล์...', 'warning');
+                showToast('กำลังประมวลผลไฟล์และอัปโหลดไปที่ Google Drive...', 'warning');
 
-                // 1. แปลงไฟล์ที่เลือกเป็นรูปแบบ Base64 เพื่อใช้ส่งข้ามระบบ
-                const reader = new FileReader();
-                const base64Promise = new Promise((resolve, reject) => {
+                // 1. แปลงไฟล์เป็น Base64
+                const base64Data = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(fileInput);
                     reader.onload = () => resolve(reader.result.split(',')[1]);
                     reader.onerror = error => reject(error);
                 });
-                reader.readAsDataURL(file);
-                const base64Data = await base64Promise;
 
-                showToast('กำลังส่งไฟล์ไปยัง Google Drive...', 'warning');
+             // ⚠️ ตรวจสอบบรรทัดนี้ให้ดี: ต้องเขียนโครงสร้างแบบนี้เป๊ะ ๆ และใส่ URL ของคุณไว้ข้างในเครื่องหมายคำพูดครับ
+                const googleWebAppUrl = "https://script.google.com/macros/s/AKfycbystXd3eZz7lgxCOMrXQBmTUKZs8EQOzXp2UD98krRNcUs3biGCLT4nHlBLPWbOHC2b/exec";
 
-                // 2. ยิง API ส่งไฟล์ไปฝากไว้ที่ Google Apps Script เพื่อเก็บลง Google Drive
-                const scriptURL = "https://script.google.com/macros/s/AKfycbzexs9P7V0a9Z85G1bQy_D7CjTq1g-9g0vX/exec"; // วาง URL จริงของคุณที่นี่
-
-                const response = await fetch(scriptURL, {
+                // 2. ส่งข้อมูลไปที่ Google Apps Script
+                const currentUser = auth.currentUser;
+                const driveResponse = await fetch(googleWebAppUrl, {
                     method: "POST",
                     body: JSON.stringify({
-                        fileData: base64Data,
-                        fileName: file.name,
-                        mimeType: file.type
+                        title: title,
+                        description: desc,
+                        userEmail: currentUser ? currentUser.email : 'anonymous',
+                        filename: fileInput.name,
+                        mimeType: fileInput.type,
+                        base64: base64Data
                     })
                 });
 
-                const textResult = await response.text();
+                if (!driveResponse.ok) {
+                    throw new Error(`เซิร์ฟเวอร์ตอบกลับผิดพลาด สเตตัส: ${driveResponse.status}`);
+                }
+
+                // ดึงข้อความดิบออกมาก่อนแปลง เพื่อวิเคราะห์กรณีที่ Google ตอบกลับมาเป็น HTML Error Page
+                const responseText = await driveResponse.text();
                 let driveResult;
                 try {
-                    driveResult = JSON.parse(textResult);
-                } catch(e) {
-                    throw new Error("ระบบปลายทางส่งค่ากลับมาไม่ใช่ JSON (โปรดตรวจสอบ Deployment ของสคริปต์)");
+                    driveResult = JSON.parse(responseText);
+                } catch (e) {
+                    console.error("ผลลัพธ์ดิบจาก Google Apps Script:", responseText);
+                    throw new Error("หลังบ้าน Google Apps Script ตอบกลับข้อมูลผิดรูปแบบ (โปรดตรวจการตั้งค่า Deployment ของสคริปต์)");
                 }
 
                 if (driveResult.status !== "success") {
                     throw new Error(driveResult.message || "การอัปโหลดไฟล์ลง Google Drive ล้มเหลว");
                 }
 
-                const uploadedFileUrl = driveResult.fileUrl; // รับลิงก์ที่ถูกสร้างขึ้นจาก Google Drive
+                const uploadedFileUrl = driveResult.fileUrl; // รับลิงก์แชร์ของไฟล์
 
                 showToast('บันทึกไฟล์ใน Drive สำเร็จ! กำลังบันทึกข้อมูลเข้าสู่คลัง...', 'warning');
 
-                /* ==========================================================================
-                   🛠️ จุดที่แก้ไข: เปลี่ยนจาก fileInput.type (ซึ่งเป็นค่าว่าง/ไม่มีอยู่จริง)
-                   มาใช้ file.type (ชนิดที่แท้จริงของไฟล์ชิ้นนั้น เช่น image/png หรือ application/pdf)
-                   ========================================================================== */
+                // 3. บันทึกข้อมูลและลิงก์ไฟล์ลง Cloud Firestore
                 await addDoc(collection(db, 'portfolios'), {
                     title: title,
                     description: desc,
-                    imageUrl: uploadedFileUrl, // บันทึก URL ที่ได้จาก Google Drive ลงฐานข้อมูล
-                    fileType: file ? file.type : 'unknown', // แก้ไขจุดนี้เรียบร้อย
+                    imageUrl: uploadedFileUrl, // บันทึก URL บน Google Drive
+                    fileType: fileInput.type,
                     userId: currentUser ? currentUser.uid : 'anonymous',
                     userEmail: currentUser ? currentUser.email : 'anonymous',
                     createdAt: new Date()
@@ -194,10 +193,10 @@
 
                 showToast('แชร์พอร์ตโฟลิโอของคุณสำเร็จแล้ว! 🎉', 'success');
                 
-                // ล้างค่าในแบบฟอร์มให้พร้อมสำหรับการใส่ชิ้นถัดไป
-                titleInput.value = '';
-                descInput.value = '';
-                fileInput.value = '';
+                // ล้างฟอร์ม
+                document.getElementById('port-title').value = '';
+                document.getElementById('port-desc').value = '';
+                document.getElementById('port-file').value = '';
                 
             } catch (error) {
                 showToast('เกิดข้อผิดพลาด: ' + error.message, 'error');
