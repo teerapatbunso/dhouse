@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เข้าสู่ระบบ - DHouse Port</title>
-    <link rel="stylesheet" href="bk.css">
+    <title>เข้าสู่ระบบ | Portfolio Forward</title>
+    <link rel="stylesheet" href="dhouse-styles.css">
     <style>
         body {
             min-height: 100vh;
@@ -155,17 +155,17 @@
     <nav class="navbar">
         <div class="nav-left">
             <div class="profile-pill">
-                <div class="profile-avatar"><a href="Profile.html" style="text-decoration:none; color:#6d28d9;">👤</a></div>
-                <span class="profile-label">DHouse</span>
+                <div class="profile-avatar"><a href="account.html" style="text-decoration:none; color:var(--accent-strong);">👤</a></div>
+                <span class="profile-label">Portfolio Forward</span>
             </div>
         </div>
 
         <div class="nav-right">
              <a href="index.html" class="nav-item">หน้าหลัก</a>
-            <a href="portfolio.html" class="nav-item">Portfolio</a>
-            <a href="#N" class="nav-item">มหาลับ</a>
+            <a href="portfolio.html" class="nav-item">คลังตัวอย่าง</a>
+            <a href="index.html#guide" class="nav-item">คู่มือทำพอร์ต</a>
             <a href="contact.html" class="nav-item">ติดต่อ</a>
-            <a href="login.html" class="nav-item">ล็อกอิน</a>
+            <a href="login.html" class="nav-item">เข้าสู่ระบบ</a>
         </div>
     </nav>
 
@@ -211,6 +211,10 @@
         const auth = getAuth(app);
 
         let isLoginMode = true;
+        const requestedDestination = new URLSearchParams(window.location.search).get('next');
+        const destination = requestedDestination === 'share-example.html'
+            ? 'share-example.html'
+            : 'index.html';
 
         const toastContainer = document.createElement('div');
         toastContainer.className = 'toast-container';
@@ -270,7 +274,7 @@
                     .then(() => {
                         showToast('เข้าสู่ระบบสำเร็จ! กำลังนำทางไปยังหน้าเว็บหลัก', 'success');
                         setTimeout(() => {
-                            window.location.href = 'index.html';
+                            window.location.href = destination;
                         }, 1100);
                     })
                     .catch((error) => {
@@ -284,7 +288,7 @@
                             .then(() => {
                                 showToast('สมัครสมาชิกสำเร็จ! ระบบจะเข้าสู่ระบบให้ทันที', 'success');
                                 setTimeout(() => {
-                                    window.location.href = 'index.html';
+                                    window.location.href = destination;
                                 }, 1100);
                             });
                     })
@@ -294,5 +298,6 @@
             }
         }
     </script>
+    <script src="theme-toggle.js"></script>
 </body>
 </html>

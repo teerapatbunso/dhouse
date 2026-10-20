@@ -1,89 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DHouse</title>
-    <link rel="stylesheet" href="bk.css">
+    <title>Portfolio Forward | คู่มือและคลังตัวอย่างพอร์ต</title>
+    <link rel="stylesheet" href="dhouse-styles.css">
 </head>
 <body>
         <nav class="navbar">
         <div class="nav-left">
             <div class="profile-pill">
-                <div class="profile-avatar"><a href="Profile.html">👤</a></div>
-                <span class="profile-label">DHouse</span>
+                <div class="profile-avatar"><a href="account.html">👤</a></div>
+                <span class="profile-label">Portfolio Forward</span>
             </div>
         </div>
 
       <div class="nav-right">
             <a href="index.html" class="nav-item">หน้าหลัก</a>
-            <a href="portfolio.html" class="nav-item">Portfolio</a>
-            <a href="#N" class="nav-item">มหาลับ</a>
-            <a href="contact.html" class="nav-item">ติดต่อ</a>
-            <a href="login.html" class="nav-item">ล็อกอิน</a>
+            <a href="#guide" class="nav-item">คู่มือทำพอร์ต</a>
+            <a href="portfolio.html" class="nav-item">คลังตัวอย่าง</a>
+            <a href="share-example.html" class="nav-item">แบ่งปันผลงาน</a>
+            <a href="login.html" class="nav-item">เข้าสู่ระบบ</a>
         </div>
     </nav>
-    <div class="banner-container">
-        <button class="slide-btn prev-btn" onclick="changeSlide(-1)" aria-label="Previous slide">&lt;</button>
+    <main>
+        <section class="home-hero" aria-labelledby="home-title">
+            <div class="home-hero-copy">
+                <p class="contact-eyebrow">PORTFOLIO FORWARD · PORTFOLIO GUIDE</p>
+                <h1 id="home-title">พอร์ตที่ดี<br>เล่าเรื่องของคุณได้ชัด</h1>
+                <p>คู่มือทำพอร์ต ตัวอย่างที่แยกตามสาย และคลังผลงานที่รุ่นพี่แบ่งปันไว้ให้รุ่นต่อไป</p>
+                <div class="home-hero-actions">
+                    <a class="detail-link" href="#guide">เริ่มทำพอร์ต</a>
+                    <a class="back-link" href="portfolio.html">ดูตัวอย่าง</a>
+                </div>
+            </div>
+            <ol class="home-hero-outline" aria-label="ขั้นตอนสร้างพอร์ต">
+                <li><span>01</span><strong>ตั้งเป้าหมาย</strong></li>
+                <li><span>02</span><strong>คัดผลงาน</strong></li>
+                <li><span>03</span><strong>เล่ากระบวนการ</strong></li>
+                <li><span>04</span><strong>ตรวจและแบ่งปัน</strong></li>
+            </ol>
+        </section>
 
-        <div class="banner-box">
-            <img src="img/banner-1.svg" alt="banner1" class="banner-img active">
-            <img src="img/banner-2.svg" alt="banner2" class="banner-img">
-            <img src="img/banner-3.svg" alt="banner3" class="banner-img">
-        </div>
+    <section class="recommend-section" id="guide">
+        <h2>เริ่มต้นสร้างพอร์ตโฟลิโอ</h2>
+        <p class="section-subtitle">คู่มือสำหรับวางแผน เลือกผลงาน และเล่าเรื่องของคุณให้ชัดเจน</p>
 
-        <button class="slide-btn next-btn" onclick="changeSlide(1)" aria-label="Next slide">&gt;</button>
-
-        <div class="dots-container">
-            <span class="dot active" onclick="currentSlide(0)"></span>
-            <span class="dot" onclick="currentSlide(1)"></span>
-            <span class="dot" onclick="currentSlide(2)"></span>
-        </div>
-    </div>
-
-    <section class="recommend-section" id="N">
-        <h2>มหาวิทยาลัยที่แนะนำ</h2>
-        <p class="section-subtitle">รวบรวมข้อมูลคณะและสาขายอดนิยมเพื่อเป็นแนวทางในการศึกษาต่อ</p>
-        
         <div class="recommend-grid">
-            <a href="M-c.html" class="recommend-card">
-                <img class="university-logo" src="img/cmu-logo.svg" alt="CMU logo">
-                <div class="card-badge">ภาคเหนือ</div>
-                <h3>มหาวิทยาลัยเชียงใหม่</h3>
-                <p>คณะวิศวกรรมศาสตร์ · สาขาวิศวกรรมคอมพิวเตอร์</p>
-                <span class="card-detail">โดดเด่นด้านเทคโนโลยี นวัตกรรม และการวิจัย พร้อมสภาพแวดล้อมที่เอื้อต่อการเรียนรู้ในยุคดิจิทัล</span>
-                <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
-            </a>
+            <article class="recommend-card">
+                <div class="card-badge">ขั้นที่ 1</div>
+                <h3>กำหนดเป้าหมาย</h3>
+                <p>ระบุว่าจะส่งให้ใครและต้องการแสดงทักษะอะไร แล้วเลือกเนื้อหาให้ตรงกับเป้าหมายนั้น</p>
+            </article>
 
-            <a href="M-J.html" class="recommend-card">
-                <img class="university-logo" src="img/chula-logo.svg" alt="CHULA logo">
-                <div class="card-badge">ภาคกลาง</div>
-                <h3>จุฬาลงกรณ์มหาวิทยาลัย</h3>
-                <p>คณะพาณิชยศาสตร์และการบัญชี · สาขาบริหารธุรกิจ</p>
-                <span class="card-detail">มหาวิทยาลัยอันดับต้นของประเทศไทย มีชื่อเสียงด้านการบริหารธุรกิจและหลักสูตรที่ได้รับการยอมรับระดับสากล</span>
-                <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
-            </a>
+            <article class="recommend-card">
+                <div class="card-badge">ขั้นที่ 2</div>
+                <h3>เลือกผลงาน</h3>
+                <p>เลือกงานที่เกี่ยวข้องกับเป้าหมาย อธิบายบทบาทของตัวเองให้ชัด และเน้นคุณภาพมากกว่าจำนวน</p>
+            </article>
 
-            <a href="M-s.html" class="recommend-card">
-                <img class="university-logo" src="img/psu-logo.svg" alt="PSU logo">
-                <div class="card-badge">ภาคใต้</div>
-                <h3>มหาวิทยาลัยสงขลานครินทร์</h3>
-                <p>คณะวิทยาศาสตร์ · สาขาวิทยาการคอมพิวเตอร์</p>
-                <span class="card-detail">มีความโดดเด่นด้านวิทยาศาสตร์และเทคโนโลยี โดยเฉพาะการพัฒนาซอฟต์แวร์และระบบสารสนเทศ</span>
-                <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
-            </a>
+            <article class="recommend-card">
+                <div class="card-badge">ขั้นที่ 3</div>
+                <h3>เล่ากระบวนการ</h3>
+                <p>เล่าตามลำดับ: โจทย์ที่พบ บทบาทของคุณ วิธีลงมือทำ ผลลัพธ์ และสิ่งที่ได้เรียนรู้</p>
+            </article>
 
-            <a href="M-trm.html" class="recommend-card">
-                <img class="university-logo" src="img/tu-logo.svg" alt="TU logo">
-                <div class="card-badge">ภาคกลาง</div>
-                <h3>มหาวิทยาลัยธรรมศาสตร์</h3>
-                <p>คณะนิติศาสตร์ · สาขานิติศาสตร์</p>
-                <span class="card-detail">เป็นมหาวิทยาลัยที่มีชื่อเสียงด้านกฎหมายและสังคมศาสตร์ พร้อมหลักสูตรที่เน้นการคิดวิเคราะห์</span>
-                <span class="card-link">ดูรายละเอียดมหาวิทยาลัย</span>
+            <article class="recommend-card">
+                <div class="card-badge">ขั้นที่ 4</div>
+                <h3>จัดเรียงและตรวจทาน</h3>
+                <p>เริ่มด้วยผลงานที่ตรงเป้าหมายที่สุด ตรวจลิงก์และคำผิด และปกปิดข้อมูลส่วนตัวก่อนเผยแพร่</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="recommend-section" id="examples">
+        <h2>ตัวอย่างการเล่าผลงาน</h2>
+        <p class="section-subtitle">ตัวอย่างด้านล่างเป็นกรณีสมมติ ใช้ดูโครงสร้างและปรับให้เข้ากับประสบการณ์จริงของคุณ</p>
+        <div class="recommend-grid">
+            <a href="example-digital.html" class="recommend-card">
+                <div class="card-badge">โครงงานดิจิทัล</div>
+                <h3>เว็บจัดการงานชมรม</h3>
+                <p>ตัวอย่างการอธิบายโจทย์ บทบาท และขั้นตอนพัฒนาเว็บไซต์</p>
+                <span class="card-link">อ่านตัวอย่าง</span>
+            </a>
+            <a href="example-business.html" class="recommend-card">
+                <div class="card-badge">ธุรกิจและสื่อสาร</div>
+                <h3>แคมเปญประชาสัมพันธ์สินค้า</h3>
+                <p>ตัวอย่างการเล่ากลุ่มเป้าหมาย แนวคิด และผลที่ได้จากแคมเปญ</p>
+                <span class="card-link">อ่านตัวอย่าง</span>
+            </a>
+            <a href="example-science.html" class="recommend-card">
+                <div class="card-badge">วิทยาศาสตร์และข้อมูล</div>
+                <h3>สำรวจขยะในโรงเรียน</h3>
+                <p>ตัวอย่างการนำเสนอคำถาม วิธีเก็บข้อมูล และข้อค้นพบ</p>
+                <span class="card-link">อ่านตัวอย่าง</span>
+            </a>
+            <a href="example-social.html" class="recommend-card">
+                <div class="card-badge">สังคมและกฎหมาย</div>
+                <h3>วิเคราะห์กรณีศึกษา</h3>
+                <p>ตัวอย่างการตั้งประเด็น ค้นคว้าแหล่งข้อมูล และสรุปเหตุผล</p>
+                <span class="card-link">อ่านตัวอย่าง</span>
             </a>
         </div>
     </section>
 
-    <script src="script.js"></script>
+    <section class="recommend-section" id="community">
+        <h2>เรียนรู้และแบ่งปันต่อ</h2>
+        <p class="section-subtitle">ดูผลงานที่ผ่านการตรวจสอบ หรือส่งบทเรียนจากประสบการณ์ของคุณให้รุ่นถัดไป</p>
+        <div class="recommend-grid">
+            <a href="portfolio.html" class="recommend-card">
+                <div class="card-badge">คลังชุมชน</div>
+                <h3>ดูคลังตัวอย่าง</h3>
+                <p>ค้นหาตัวอย่างที่สมาชิกส่งเข้ามาและผู้ดูแลอนุมัติแล้ว</p>
+                <span class="card-link">เปิดคลัง</span>
+            </a>
+            <a href="share-example.html" class="recommend-card">
+                <div class="card-badge">แบ่งปันข้ามรุ่น</div>
+                <h3>ส่งตัวอย่างเข้าคลัง</h3>
+                <p>เพิ่มผลงานพร้อมหมวดหมู่และรุ่น เพื่อช่วยให้ค้นหาได้ง่าย</p>
+                <span class="card-link">แบ่งปันผลงาน</span>
+            </a>
+        </div>
+    </section>
+    </main>
+
+    <script src="theme-toggle.js"></script>
 </body>
 </html>

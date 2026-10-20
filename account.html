@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>โปรไฟล์ผู้ใช้ - DHouse Port</title>
-    <link rel="stylesheet" href="bk.css">
+    <title>บัญชีผู้ใช้ | Portfolio Forward</title>
+    <link rel="stylesheet" href="dhouse-styles.css">
     <style>
         .profile-page { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 20px; }
         .profile-card { background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(91, 33, 182, 0.1); text-align: center; width: 100%; max-width: 400px; border: 1px solid rgba(255,255,255,0.2); }
@@ -28,10 +28,10 @@
         </div>
 
         <div class="nav-right">
-            <a href="index.html" class="nav-item">H</a>
-            <a href="portfolio.html" class="nav-item">P</a>
-            <a href="index.html#N" class="nav-item">ม.</a>
-            <a href="contact.html" class="nav-item">ต.</a>
+            <a href="index.html" class="nav-item">หน้าหลัก</a>
+            <a href="index.html#guide" class="nav-item">คู่มือทำพอร์ต</a>
+            <a href="portfolio.html" class="nav-item">คลังตัวอย่าง</a>
+            <a href="share-example.html" class="nav-item">แบ่งปันผลงาน</a>
         </div>
     </nav>
 
@@ -44,8 +44,8 @@
             <button class="btn-logout" onclick="handleLogout()">ออกจากระบบ</button>
 
             <div class="profile-actions">
-                <a href="upload.html">➕ อัปโหลดแชร์พอร์ต</a>
-                <a href="portfolio.html">📂 ดูคลังพอร์ตทั้งหมด</a>
+                <a href="share-example.html">➕ ส่งตัวอย่างเข้าคลัง</a>
+                <a href="portfolio.html">📂 ดูคลังตัวอย่าง</a>
             </div>
         </section>
     </main>
@@ -96,5 +96,6 @@
             });
         }
     </script>
+    <script src="theme-toggle.js"></script>
 </body>
 </html>

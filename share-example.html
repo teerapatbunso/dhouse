@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>อัปโหลดผลงาน - DHouse Port</title>
-    <link rel="stylesheet" href="bk.css">
+    <title>แบ่งปันตัวอย่างพอร์ต | Portfolio Forward</title>
+    <link rel="stylesheet" href="dhouse-styles.css">
+    <style>
+        .consent-field {
+            flex-direction: row;
+            align-items: flex-start;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .field.consent-field input {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            margin: 2px 0 0;
+            padding: 0;
+            accent-color: #087f70;
+        }
+    </style>
 </head>
 <body class="upload-page-body">
     <nav class="navbar">
@@ -16,8 +32,8 @@
         </div>
         <div class="nav-right">
             <a href="index.html" class="nav-item">หน้าแรก</a>
-            <a href="portfolio.html" class="nav-item">โปรไฟล์</a>
-            <a href="index.html#N" class="nav-item">ม.</a>
+            <a href="index.html#guide" class="nav-item">คู่มือทำพอร์ต</a>
+            <a href="portfolio.html" class="nav-item">คลังตัวอย่าง</a>
             <a href="contact.html" class="nav-item">ต.</a>
         </div>
     </nav>
@@ -25,20 +41,37 @@
     <main class="upload-page">
         <section class="upload-card">
             <div class="upload-header">
-                <p class="contact-eyebrow">อัปโหลดผลงาน</p>
-                <h1>เพิ่มผลงานพอร์ตโฟลิโอใหม่</h1>
-                <p>เลือกไฟล์รูปภาพ (.png, .jpg) หรือไฟล์ PDF (.pdf) เพื่อบันทึกลงแกลเลอรี</p>
+                <p class="contact-eyebrow">แบ่งปันข้ามรุ่น</p>
+                <h1>ส่งตัวอย่างพอร์ตเข้าคลัง</h1>
+                <p>ไฟล์จะถูกส่งไปเก็บบน Google Drive และรายการจะเข้าคลังหลังผู้ดูแลตรวจสอบ โปรดอย่าส่งเอกสารที่มีข้อมูลส่วนตัวหรือไม่มีสิทธิ์เผยแพร่</p>
             </div>
 
             <div class="upload-form">
                 <label class="field">
                     ชื่อผลงาน / ชื่อโปรเจกต์
-                    <input type="text" id="port-title" placeholder="เช่น เว็บไซต์ร้านค้าออนไลน์, แอปเครื่องคิดเลข">
+                    <input type="text" id="port-title" maxlength="120" placeholder="เช่น เว็บไซต์ร้านค้าออนไลน์, แอปเครื่องคิดเลข">
                 </label>
 
                 <label class="field">
-                    รายละเอียด / คำแนะนำผลงาน
-                    <textarea id="port-desc" placeholder="อธิบายเกี่ยวกับผลงานชิ้นนี้..."></textarea>
+                    รายละเอียด / สิ่งที่อยากแบ่งปันให้รุ่นต่อไป
+                    <textarea id="port-desc" maxlength="2000" placeholder="อธิบายเกี่ยวกับผลงานชิ้นนี้..."></textarea>
+                </label>
+
+                <label class="field">
+                    หมวดหมู่
+                    <select id="port-category">
+                        <option value="">เลือกหมวดหมู่</option>
+                        <option value="สมัครเรียน">สมัครเรียน</option>
+                        <option value="สมัครงาน">สมัครงาน</option>
+                        <option value="กิจกรรม">กิจกรรม</option>
+                        <option value="โครงงาน">โครงงาน</option>
+                        <option value="อื่น ๆ">อื่น ๆ</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    รุ่น / ปีการศึกษา (ไม่บังคับ)
+                    <input type="text" id="port-cohort" maxlength="40" placeholder="เช่น รุ่น 12 หรือ 2569">
                 </label>
 
                 <label class="field">
@@ -46,10 +79,15 @@
                     <input type="file" id="port-file" accept="image/png, image/jpeg, application/pdf">
                 </label>
 
-                <button id="submitUpload" type="button" onclick="uploadPort()">บันทึกและอัปโหลดผลงาน</button>
+                <label class="field consent-field">
+                    <input type="checkbox" id="share-consent">
+                    <span>ฉันมีสิทธิ์แบ่งปันไฟล์นี้ ปกปิดข้อมูลส่วนตัว และรับทราบว่าผู้ที่มีลิงก์ไฟล์บน Drive อาจเปิดดูได้</span>
+                </label>
+
+                <button id="submitUpload" type="button" onclick="uploadPort()">ส่งเข้าคิวตรวจสอบ</button>
 
                 <div class="upload-links">
-                    <a href="portfolio.html">◀ กลับหน้าผลงานที่เก็บไว้</a>
+                    <a href="portfolio.html">◀ กลับไปดูคลังตัวอย่าง</a>
                     <a href="index.html">ดูหน้าเว็บไซต์หลัก ▶</a>
                 </div>
             </div>
@@ -77,8 +115,7 @@
         
         onAuthStateChanged(auth, (user) => {
             if (!user) {
-                alert('กรุณาเข้าสู่ระบบก่อนเข้ามายังหน้าอัปโหลดผลงานนะครับ');
-                window.location.href = 'login.html';
+                window.location.replace('login.html?next=share-example.html');
             } else {
                 const displayName = user.displayName || user.email.split('@')[0];
                 document.getElementById('nav-username').textContent = displayName;
@@ -117,10 +154,28 @@
         window.uploadPort = async function() {
             const title = document.getElementById('port-title').value.trim();
             const desc = document.getElementById('port-desc').value.trim();
+            const category = document.getElementById('port-category').value;
+            const cohort = document.getElementById('port-cohort').value.trim() || 'ไม่ระบุรุ่น';
             const fileInput = document.getElementById('port-file').files[0];
+            const shareConsent = document.getElementById('share-consent').checked;
 
-            if (!title || !desc || !fileInput) {
-                showToast('กรุณากรอกข้อมูลและเลือกไฟล์ให้ครบถ้วนนะครับ', 'warning');
+            if (!title || !desc || !category || !fileInput || !shareConsent) {
+                showToast('กรอกข้อมูล เลือกไฟล์ และยืนยันการแบ่งปันก่อนส่ง', 'warning');
+                return;
+            }
+
+            if (!auth.currentUser) {
+                showToast('กรุณาเข้าสู่ระบบก่อนส่งผลงาน', 'warning');
+                return;
+            }
+
+            if (title.length > 120 || desc.length > 2000) {
+                showToast('ชื่อผลงานต้องไม่เกิน 120 ตัวอักษร และรายละเอียดไม่เกิน 2,000 ตัวอักษร', 'warning');
+                return;
+            }
+
+            if (!['image/png', 'image/jpeg', 'application/pdf'].includes(fileInput.type)) {
+                showToast('รองรับเฉพาะไฟล์ PNG, JPG และ PDF', 'error');
                 return;
             }
 
@@ -151,7 +206,6 @@
                     body: JSON.stringify({
                         title: title,
                         description: desc,
-                        userEmail: currentUser ? currentUser.email : 'anonymous',
                         filename: fileInput.name,
                         mimeType: fileInput.type,
                         base64: base64Data
@@ -186,17 +240,22 @@
                     description: desc,
                     imageUrl: uploadedFileUrl, // บันทึก URL บน Google Drive
                     fileType: fileInput.type,
-                    userId: currentUser ? currentUser.uid : 'anonymous',
-                    userEmail: currentUser ? currentUser.email : 'anonymous',
+                    userId: currentUser.uid,
+                    category: category,
+                    cohort: cohort,
+                    status: 'pending',
                     createdAt: new Date()
                 });
 
-                showToast('แชร์พอร์ตโฟลิโอของคุณสำเร็จแล้ว! 🎉', 'success');
+                showToast('ส่งผลงานแล้ว รอผู้ดูแลตรวจสอบก่อนเผยแพร่', 'success');
                 
                 // ล้างฟอร์ม
                 document.getElementById('port-title').value = '';
                 document.getElementById('port-desc').value = '';
+                document.getElementById('port-category').value = '';
+                document.getElementById('port-cohort').value = '';
                 document.getElementById('port-file').value = '';
+                document.getElementById('share-consent').checked = false;
                 
             } catch (error) {
                 showToast('เกิดข้อผิดพลาด: ' + error.message, 'error');
@@ -204,5 +263,6 @@
             }
         }
     </script>
+    <script src="theme-toggle.js"></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /portfolios/{portfolioId} {
+      allow read: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly([
+          'title', 'description', 'imageUrl', 'fileType', 'userId',
+          'category', 'cohort', 'status', 'createdAt'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 2000
+        && request.resource.data.imageUrl is string
+        && request.resource.data.imageUrl.matches('https://.*')
+        && request.resource.data.fileType in [
+          'application/pdf', 'image/jpeg', 'image/png'
+        ]
+        && request.resource.data.category in [
+          'สมัครเรียน', 'สมัครงาน', 'กิจกรรม', 'โครงงาน', 'อื่น ๆ'
+        ]
+        && request.resource.data.cohort is string
+        && request.resource.data.cohort.size() <= 40
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if request.auth != null
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title', 'description', 'category', 'cohort'
+        ]);
+
+      allow delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /portfolioExamples/{exampleId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if false;
+    }
+  }
+}

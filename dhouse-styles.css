@@ -1245,6 +1245,413 @@ body {
     font-size: 14px;
 }
 
+:root {
+    color-scheme: light;
+    --page-bg: #f4efe5;
+    --surface: #fffaf1;
+    --surface-raised: #fffdf8;
+    --surface-muted: #ece7dc;
+    --text: #303b35;
+    --muted: #66736a;
+    --accent: #587769;
+    --accent-strong: #3f6254;
+    --accent-soft: #e4ebe3;
+    --border: rgba(73, 91, 77, 0.18);
+    --shadow: 0 16px 38px rgba(74, 67, 49, 0.12);
+    --nav-surface: rgba(255, 250, 241, 0.9);
+    --field-bg: #fffdf8;
+    --field-border: #c9d3c9;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #11171b;
+    --surface: #1b242a;
+    --surface-raised: #222d34;
+    --surface-muted: #2a363d;
+    --text: #eef0e8;
+    --muted: #b1beb6;
+    --accent: #a8c3b2;
+    --accent-strong: #c8dbce;
+    --accent-soft: #2e403d;
+    --border: rgba(196, 218, 202, 0.17);
+    --shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    --nav-surface: rgba(21, 29, 34, 0.9);
+    --field-bg: #202a30;
+    --field-border: #596b64;
+}
+
+html {
+    scroll-padding-top: 110px;
+}
+
+body {
+    background-color: var(--page-bg);
+    background-image:
+        radial-gradient(ellipse at 12% 0%, rgba(226, 207, 176, 0.35), transparent 34%),
+        linear-gradient(180deg, var(--surface) 0, var(--page-bg) 420px);
+    color: var(--text);
+    font-family: "Aptos", "Leelawadee UI", "Noto Sans Thai", sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="dark"] body {
+    background-color: var(--page-bg);
+    background-image:
+        radial-gradient(1px 1px at 28px 34px, rgba(230, 239, 229, 0.48) 0.7px, transparent 1.4px),
+        radial-gradient(1px 1px at 114px 82px, rgba(193, 212, 199, 0.28) 0.7px, transparent 1.5px),
+        linear-gradient(180deg, #151d23 0, var(--page-bg) 460px);
+    background-size: 180px 150px, 240px 190px, auto;
+}
+
+:root[data-theme] .navbar {
+    background: var(--nav-surface);
+    border-color: var(--border);
+    box-shadow: 0 8px 28px rgba(20, 30, 25, 0.1);
+}
+
+:root[data-theme] .profile-pill {
+    background: var(--surface-raised);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+:root[data-theme] .profile-avatar {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    box-shadow: none;
+}
+
+:root[data-theme] .profile-label,
+:root[data-theme] .web-name {
+    color: var(--text);
+}
+
+:root[data-theme] .nav-item,
+:root[data-theme] .theme-toggle {
+    min-height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-raised);
+    color: var(--text);
+    box-shadow: none;
+}
+
+:root[data-theme] .nav-item:hover,
+:root[data-theme] .theme-toggle:hover {
+    background: var(--accent-soft);
+    color: var(--text);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 84px);
+    max-width: 1120px;
+    margin: 64px auto 54px;
+    padding: 0 24px;
+}
+
+.home-hero-copy h1 {
+    margin: 14px 0 16px;
+    color: var(--text);
+    font-size: 46px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.home-hero-copy > p:not(.contact-eyebrow) {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+:root[data-theme] .home-hero .detail-link {
+    background: var(--accent);
+    color: #fffdf8;
+}
+
+:root[data-theme] .home-hero .back-link {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.home-hero-outline {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.home-hero-outline li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 58px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.home-hero-outline span {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+:root[data-theme] .recommend-section h2,
+:root[data-theme] .portfolio-header h1,
+:root[data-theme] .contact-page-content h1,
+:root[data-theme] .contact-page-visual h2,
+:root[data-theme] .upload-header h1,
+:root[data-theme] .detail-card h1,
+:root[data-theme] .detail-description,
+:root[data-theme] .highlight-value,
+:root[data-theme] .contact-page-visual p,
+:root[data-theme] .contact-page-text,
+:root[data-theme] .portfolio-header p,
+:root[data-theme] .upload-header p:last-child,
+:root[data-theme] .upload-links a {
+    color: var(--text);
+}
+
+:root[data-theme] .contact-eyebrow,
+:root[data-theme] .detail-region,
+:root[data-theme] .highlight-label {
+    color: var(--accent-strong);
+}
+
+:root[data-theme] .recommend-card,
+:root[data-theme] .contact-page-card,
+:root[data-theme] .contact-page-visual,
+:root[data-theme] .detail-card,
+:root[data-theme] .detail-highlight,
+:root[data-theme] .upload-card,
+:root[data-theme] .portfolio-item,
+:root[data-theme] .portfolio-empty,
+:root[data-theme] .portfolio-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    backdrop-filter: none;
+}
+
+:root[data-theme] .recommend-card h3,
+:root[data-theme] .recommend-card p,
+:root[data-theme] .card-detail,
+:root[data-theme] .portfolio-item h3,
+:root[data-theme] .portfolio-item p,
+:root[data-theme] .portfolio-date,
+:root[data-theme] .contact-info h2,
+:root[data-theme] .contact-text,
+:root[data-theme] .contact-item,
+:root[data-theme] .contact-visual h3,
+:root[data-theme] .contact-visual p {
+    color: var(--text);
+}
+
+:root[data-theme] .card-badge,
+:root[data-theme] .card-link,
+:root[data-theme] .detail-tags span {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+:root[data-theme] .detail-card::before {
+    border-color: var(--border);
+}
+
+:root[data-theme] .back-link {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+:root[data-theme] .detail-link,
+:root[data-theme] #submitUpload,
+:root[data-theme] .auth-submit-btn,
+:root[data-theme] .contact-button {
+    background: var(--accent);
+    color: #fffdf8;
+}
+
+:root[data-theme] .contact-item,
+:root[data-theme] .contact-page-visual,
+:root[data-theme] .portfolio-preview {
+    background: var(--accent-soft);
+    border-color: var(--border);
+}
+
+:root[data-theme] .contact-orb,
+:root[data-theme] .profile-img-large {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+:root[data-theme] .profile-actions {
+    border-color: var(--border);
+}
+
+:root[data-theme] .field,
+:root[data-theme] .section-title {
+    color: var(--text);
+}
+
+:root[data-theme] .field input,
+:root[data-theme] .field textarea,
+:root[data-theme] .field select,
+:root[data-theme] .portfolio-filters input,
+:root[data-theme] .portfolio-filters select,
+:root[data-theme] .form-field input {
+    border: 1px solid var(--field-border);
+    background: var(--field-bg);
+    color: var(--text);
+}
+
+:root[data-theme] .portfolio-filters label,
+:root[data-theme] .portfolio-filters input,
+:root[data-theme] .portfolio-filters select {
+    color: var(--text);
+}
+
+:root[data-theme] .no-data {
+    background: var(--surface);
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+:root[data-theme] .loading-spinner {
+    color: var(--accent-strong);
+}
+
+:root[data-theme] .portfolio-cover {
+    background: var(--surface-muted);
+}
+
+:root[data-theme] .portfolio-meta {
+    color: var(--accent-strong);
+}
+
+:root[data-theme] .profile-card {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme] .user-name-display,
+:root[data-theme] .profile-actions a {
+    color: var(--accent-strong);
+}
+
+:root[data-theme] .user-email {
+    color: var(--muted);
+}
+
+:root[data-theme] .auth-card {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme] .auth-card h1,
+:root[data-theme] .form-field label,
+:root[data-theme] .auth-toggle-link {
+    color: var(--text);
+}
+
+:root[data-theme] .form-field input::placeholder {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] .btn-open-file,
+:root[data-theme="dark"] .auth-submit-btn:hover,
+:root[data-theme="dark"] #submitUpload:hover {
+    background: #88aa97;
+    color: #121b18;
+}
+
+:root[data-theme] :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 38px auto 32px;
+    }
+
+    .home-hero-copy h1 {
+        font-size: 36px;
+    }
+
+    .nav-right {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-hero {
+        padding: 0 16px;
+        margin-top: 28px;
+    }
+
+    .home-hero-copy h1 {
+        font-size: 30px;
+    }
+
+    .home-hero-copy > p:not(.contact-eyebrow) {
+        font-size: 15px;
+    }
+
+    .theme-toggle {
+        min-height: 36px;
+        padding: 0 9px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 @media (max-width: 768px) {
     .contact-card {
         grid-template-columns: 1fr;
